@@ -9,7 +9,6 @@
 - Замовлення і запити дзвінка поки йдуть у той самий бекенд, що й зі Львова (так працював і попередній тернопільський сайт). У текст повідомлення додається позначка `[Сайт: Тернопіль]` (`FORM_TAG` у `src/scripts/forms.ts`).
 - Карта будується за адресою (Google Maps без ключа).
 - VPS: усі імена окремі (`/opt/cooperandhunter-tr`, користувач і таймери `cooperandhunter-tr-*`, `cooperandhunter-tr.conf`), тож сайт можна ставити на той самий сервер, що й львівський. Щоденна збірка о 05:20 UTC.
-- Щоб перенести зміни зі львівського репозиторію: `git remote add lviv https://github.com/victorklioba/cooperandhunter.git && git fetch lviv && git merge lviv/main`, конфлікти будуть лише в місцях з контактами.
 
 - Запуск на VPS: [коротка інструкція](docs/VPS-QUICKSTART.md) і [детальна інструкція](docs/VPS.md)
 - Публікація на GitHub Pages: розділ [Деплой на GitHub Pages](#деплой-на-github-pages)
@@ -24,6 +23,28 @@
 - Прибрано публічну кнопку «Log in as Admin», зайвий JS (18 МБ dev-бандл замість ~10 КБ скриптів).
 - Фото переведено у WebP, PDF-інструкції стиснуто з 327 до 75 МБ.
 - Для старих URL (`/catalog/Wall_Conditioners/Vital/...`) створено сторінки-переадресації.
+
+## Синхронізація з львівським сайтом
+
+Правило: кожна зміна львівського репозиторію [victorklioba/cooperandhunter](https://github.com/victorklioba/cooperandhunter) переноситься сюди. Історії двох репозиторіїв пов'язані, тому це звичайний merge:
+
+```bash
+git remote add lviv https://github.com/victorklioba/cooperandhunter.git   # один раз
+git fetch lviv
+git merge lviv/main
+```
+
+Тернопільські відмінності зібрані в кількох місцях, і при конфлікті в них лишається тернопільська версія:
+
+| Що | Де |
+|---|---|
+| Місто, адреса, телефони, графік, адреса бекенду | `src/data/config.mjs` |
+| Сервісні телефони, карта, координати, GA | `src/lib/site.ts` |
+| Фото офісу | `public/img/site/office-tr-*.webp` |
+| Base path, домен | `astro.config.mjs`, `scripts/postbuild.mjs`, `.github/workflows/deploy.yml` |
+| VPS: імена `cooperandhunter-tr`, домен ternopil, збірка о 05:20 UTC | `deploy/`, `docs/` |
+
+Після merge перевір, що нові тексти не містять «Львів» чи львівських телефонів: `grep -rnE "Льв|льв|310-15-65" src scripts` (сервісні 097/096 310-15-65 спільні, вони лишаються), потім `npm run check && npm run build`.
 
 ## Дизайн
 
