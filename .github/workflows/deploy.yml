@@ -28,8 +28,7 @@ jobs:
       CATALOG_FALLBACK: ${{ github.workspace }}/.cache/catalog.last.json
       # Окремий бекенд для Тернополя, коли з'явиться (порожньо = львівський)
       CH_API: ${{ vars.CH_API }}
-      # Поштовий сервіс на VPS для форм, напр. https://cooperandhunter.ternopil.ua/api/mail (docs/MAIL.md).
-      # Без змінної форми шлють заявки на старий бекенд.
+      # Поштовий сервіс для форм (docs/MAIL.md); без змінної https://cooperandhunter.lviv.ua/api/mail
       MAIL_ENDPOINT: ${{ vars.MAIL_ENDPOINT }}
     steps:
       - uses: actions/checkout@v4
