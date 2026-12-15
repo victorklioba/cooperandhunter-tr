@@ -1,4 +1,4 @@
-import { MAIL, RATE, API, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../data/config.mjs';
+import { MAIL, RATE, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../data/config.mjs';
 
 const MAP_QUERY = encodeURIComponent(`${CITY.street}, ${CITY.name}`);
 
@@ -24,7 +24,6 @@ export const SITE = {
   openingHours: 'Mo-Fr 09:00-17:00',
   facebook: 'https://www.facebook.com/ecost.lv',
   globalNews: 'https://cooperandhunter.com/en/news/',
-  api: API,
   mail: MAIL,
   rate: RATE,
   // Google Analytics: окремий потік для Тернополя. Порожньо = аналітика вимкнена.
@@ -62,4 +61,11 @@ export function priceLabel(n: number): string {
 /** Аксесуари (модулі, комплекти) показуються після основних товарів. */
 export function isAccessory(name: string): boolean {
   return /модуль|kit\b/i.test(name);
+}
+
+/** "1 модель", "3 моделі", "5 моделей" (з числом). */
+export function modelsLabel(n: number): string {
+  const d = n % 10, h = n % 100;
+  const w = d === 1 && h !== 11 ? 'модель' : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'моделі' : 'моделей';
+  return `${n} ${w}`;
 }

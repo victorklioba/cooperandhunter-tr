@@ -11,6 +11,8 @@ Group=cooperandhunter-tr
 # Файл читає systemd від root, тому він може мати права 600 root:root
 EnvironmentFile=/etc/cooperandhunter-tr-mail.env
 Environment=NODE_ENV=production
+# Ціни зібраного сайту: у листі позначаються ціни, що відрізняються від сайту
+Environment=PRICES_FILE=/var/www/cooperandhunter-tr/current/prices.json
 WorkingDirectory=/opt/cooperandhunter-tr/mailer
 ExecStart=/usr/bin/env node /opt/cooperandhunter-tr/mailer/server.mjs
 Restart=always

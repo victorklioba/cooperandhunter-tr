@@ -1,5 +1,5 @@
 [Unit]
-Description=Cooper&Hunter Lviv: збірка, якщо в main новий коміт
+Description=Cooper&Hunter Тернопіль: збірка, якщо в main новий коміт
 Wants=network-online.target
 After=network-online.target
 
