@@ -1,4 +1,4 @@
-import { RATE, API, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../data/config.mjs';
+import { MAIL, RATE, API, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../data/config.mjs';
 
 const MAP_QUERY = encodeURIComponent(`${CITY.street}, ${CITY.name}`);
 
@@ -25,6 +25,7 @@ export const SITE = {
   facebook: 'https://www.facebook.com/ecost.lv',
   globalNews: 'https://cooperandhunter.com/en/news/',
   api: API,
+  mail: MAIL,
   rate: RATE,
   // Google Analytics: окремий потік для Тернополя. Порожньо = аналітика вимкнена.
   gaId: '',

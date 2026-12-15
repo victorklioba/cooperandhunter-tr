@@ -28,6 +28,9 @@ jobs:
       CATALOG_FALLBACK: ${{ github.workspace }}/.cache/catalog.last.json
       # Окремий бекенд для Тернополя, коли з'явиться (порожньо = львівський)
       CH_API: ${{ vars.CH_API }}
+      # Поштовий сервіс на VPS для форм, напр. https://cooperandhunter.ternopil.ua/api/mail (docs/MAIL.md).
+      # Без змінної форми шлють заявки на старий бекенд.
+      MAIL_ENDPOINT: ${{ vars.MAIL_ENDPOINT }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,6 +44,9 @@ jobs:
           key: catalog-${{ github.run_id }}
           restore-keys: catalog-
       - run: npm run check
+      - name: Тести поштового сервісу
+        working-directory: mailer
+        run: npm ci --no-audit --no-fund && npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

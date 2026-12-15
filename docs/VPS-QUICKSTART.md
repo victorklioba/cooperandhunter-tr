@@ -14,7 +14,7 @@
 
 Скрипт сам поставить: Node.js 22 (≥ 22.23.4), npm, git, nginx, certbot.
 
-## 4 кроки
+## 5 кроків
 
 > **Той самий VPS, що й львівський сайт:** можна. Папки, користувач, конфіг nginx і таймери мають окремі імена (`cooperandhunter-tr`), збірка о 05:20 UTC, щоб не збігатися зі Львовом.
 
@@ -25,8 +25,9 @@
    curl -fsSL https://raw.githubusercontent.com/victorklioba/cooperandhunter-tr/main/deploy/setup-vps.sh \
      | sudo DOMAIN=cooperandhunter.ternopil.ua EMAIL=твоя@пошта bash
    ```
-3. **Перевірка:** відкрий https://cooperandhunter.ternopil.ua, кошик і форму "Передзвоніть мені".
-4. **Готово.** Сайт сам оновлюється: щодня о 05:20 UTC (ціни, наявність) і протягом 10 хвилин після коміту в `main`.
+3. **Пошта для заявок:** впиши пароль SMTP у `/etc/cooperandhunter-tr-mail.env` і перевір `sudo /opt/cooperandhunter-tr/src/deploy/mail-check.sh --test-mail`. Деталі в [MAIL.md](MAIL.md).
+4. **Перевірка:** відкрий https://cooperandhunter.ternopil.ua, кошик і форму "Передзвоніть мені".
+5. **Готово.** Сайт сам оновлюється: щодня о 05:20 UTC (ціни, наявність) і протягом 10 хвилин після коміту в `main`.
 
 ## Як оновити сайт
 

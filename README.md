@@ -20,7 +20,7 @@
 - Повний `sitemap-index.xml` (усі категорії, серії, 110 моделей), `robots.txt`, `llms.txt`, canonical, Open Graph з JPG-прев'ю, JSON-LD (Product, BreadcrumbList, HVACBusiness, FAQPage, Article).
 - Адаптивний дизайн: мобільне меню, нижня панель дій (Каталог, Подзвонити, Кошик), без горизонтального скролу.
 - Ціна і наявність підтягуються з API при збірці та ще раз оновлюються в браузері при відкритті сторінки.
-- Кошик з кількістю товарів (localStorage), оформлення замовлення і форма зворотного зв'язку відправляються на ті самі ендпоінти бекенду.
+- Кошик з кількістю товарів (localStorage). Замовлення і форма зворотного зв'язку надсилаються листом через SMTP сервісом `mailer/` на VPS ([docs/MAIL.md](docs/MAIL.md)); без нього, як раніше, на ендпоінти бекенду.
 - Прибрано публічну кнопку «Log in as Admin», зайвий JS (18 МБ dev-бандл замість ~10 КБ скриптів).
 - Фото переведено у WebP, PDF-інструкції стиснуто з 327 до 75 МБ.
 - Для старих URL (`/catalog/Wall_Conditioners/Vital/...`) створено сторінки-переадресації.
@@ -46,6 +46,7 @@ git merge lviv/main
 | Фото офісу | `public/img/site/office-tr-*.webp` |
 | Base path, домен | `astro.config.mjs`, `scripts/postbuild.mjs`, `.github/workflows/deploy.yml` |
 | VPS: імена `cooperandhunter-tr`, домен ternopil, збірка о 05:20 UTC | `deploy/`, `docs/` |
+| Пошта: `cooperandhunter-tr-mailer`, порт 8788, `/etc/cooperandhunter-tr-mail.env`, позначка `[Сайт: Тернопіль]` | `deploy/mail*`, `deploy/systemd/cooperandhunter-tr-mailer*`, `deploy/nginx/`, `docs/MAIL.md`, `src/pages/cart.astro`, `src/pages/backcall.astro` |
 
 Після merge перевір, що нові тексти не містять «Львів» чи львівських телефонів: `grep -rnE "Льв|льв|310-15-65" src scripts` (сервісні 097/096 310-15-65 спільні, вони лишаються), потім `npm run check && npm run build`.
 

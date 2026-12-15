@@ -1,0 +1,6 @@
+[Unit]
+Description=Cooper&Hunter Тернопіль: перезапуск пошти після оновлення коду
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl try-restart cooperandhunter-tr-mailer.service
