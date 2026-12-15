@@ -1,0 +1,21 @@
+---
+import { url, jsonLdSafe } from '../lib/site';
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+const all = [{ label: 'Головна', href: '/' }, ...items];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: all.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.label, item: it.href ? new URL(url(it.href), Astro.site).href : undefined })),
+};
+---
+<nav aria-label="Навігація" class="no-scrollbar -mx-4 overflow-x-auto px-4 pt-5 pb-3 text-[13px]">
+  <ol class="flex items-center gap-1.5 whitespace-nowrap text-mute">
+    {all.map((it, i) => (
+      <li class="flex items-center gap-1.5">
+        {i > 0 && <span aria-hidden="true" class="text-line">/</span>}
+        {it.href && i < all.length - 1 ? <a href={url(it.href)} class="hover:text-ink">{it.label}</a> : <span class="text-ink" aria-current="page">{it.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={jsonLdSafe(ld)} />

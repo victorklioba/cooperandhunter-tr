@@ -1,0 +1,236 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { SITE, url, jsonLdSafe } from '../lib/site';
+import { categories } from '../lib/catalog';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description = SITE.tagline + '. Офіційна гарантія, професійний монтаж і сервіс у Львівській та Тернопільській областях.', image = '/img/site/showroom-wall.webp', jsonLd, noindex = false, ogType = 'website' } = Astro.props;
+const fullTitle = title.includes('Cooper&Hunter') ? title : `${title} | Cooper&Hunter Львів`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Прев'ю для соцмереж: JPG 1200x630 генерує scripts/og-images.mjs з цього ж зображення
+const ogKey = image.replace(/^\/img\//, '').replace(/\.\w+$/, '').replace(/\//g, '__');
+const ogImage = new URL(url(`/og/${ogKey}.jpg`), Astro.site).href;
+
+const nav = [
+  { href: '/catalog/', label: 'Каталог' },
+  { href: '/installation/', label: 'Монтаж' },
+  { href: '/warranty/', label: 'Гарантія і сервіс' },
+  { href: '/about/', label: 'Про бренд' },
+  { href: '/articles/', label: 'Статті' },
+  { href: '/contacts/', label: 'Контакти' },
+];
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'HVACBusiness',
+  name: 'Cooper&Hunter Львів (Еко-СТ)',
+  url: new URL(url('/'), Astro.site).href,
+  image: new URL(url('/img/site/ch-logo.png'), Astro.site).href,
+  telephone: SITE.phones[0].tel,
+  address: { '@type': 'PostalAddress', streetAddress: 'вул. Калнишевського, 16/1', addressLocality: 'Львів', addressCountry: 'UA' },
+  geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+  openingHours: 'Mo-Fr 09:00-17:00',
+  areaServed: ['Львівська область', 'Тернопільська область'],
+  sameAs: [SITE.facebook],
+};
+const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
+---
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/manifest.webmanifest')} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Cooper&Hunter Львів" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    {ld.map((o) => <script type="application/ld+json" set:html={jsonLdSafe(o)} />)}
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>
+    <script is:inline define:vars={{ gaId: SITE.gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', gaId);
+    </script>
+    <script is:inline define:vars={{ base: import.meta.env.BASE_URL, api: SITE.api, rate: SITE.rate }}>
+      window.CH = { base: base.replace(/\/$/, ''), api, rate };
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2">Перейти до змісту</a>
+
+    <div class="hidden border-b border-line bg-paper-2 text-[13px] text-ink-2 lg:block">
+      <div class="container-x flex h-10 items-center gap-6">
+        <span class="flex items-center gap-1.5"><Icon name="pin" class="h-4 w-4 text-cold" />Салон: {SITE.address}</span>
+        <span class="flex items-center gap-1.5"><Icon name="clock" class="h-4 w-4 text-cold" />{SITE.hours}</span>
+        <nav class="ml-auto flex items-center gap-5" aria-label="Інформація">
+          <a href={url('/installation/')} class="hover:text-cold">Монтаж</a>
+          <a href={url('/warranty/')} class="hover:text-cold">Гарантія і сервіс</a>
+          <a href={url('/about/')} class="hover:text-cold">Про бренд</a>
+          <a href={url('/articles/')} class="hover:text-cold">Статті</a>
+          <a href={url('/contacts/')} class="hover:text-cold">Контакти</a>
+        </nav>
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
+      <div class="container-x flex h-16 items-center gap-3 lg:h-[76px] lg:gap-6">
+        <button type="button" class="-ml-2 p-2 text-ink lg:hidden" data-menu-open aria-label="Відкрити меню" aria-controls="mobile-menu" aria-expanded="false">
+          <Icon name="menu" class="h-6 w-6" />
+        </button>
+        <a href={url('/')} class="flex shrink-0 items-center gap-3" aria-label="Cooper&Hunter Львів, на головну">
+          <img src={url('/img/site/ch-logo.png')} alt="Cooper&Hunter" width="217" height="97" class="h-9 w-auto lg:h-11" />
+          <span class="hidden text-[12px] leading-tight text-mute xl:block">Фірмовий магазин<br /><b class="font-semibold text-ink">у Львові</b></span>
+        </a>
+        <a href={url('/catalog/')} class="btn-primary hidden !min-h-11 lg:inline-flex"><Icon name="grid" class="h-5 w-5" />Каталог</a>
+        <form data-search role="search" class="relative hidden flex-1 lg:block">
+            <label class="sr-only" for="q-d">Пошук</label>
+            <input id="q-d" type="search" autocomplete="off" placeholder="Пошук: модель, серія, наприклад Arctic 12" class="h-11 w-full rounded-[10px] border border-line bg-paper-2 pr-4 pl-10 text-[15px] placeholder:text-mute focus:border-cold focus:bg-white focus:outline-none" />
+            <svg class="pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <div data-search-results hidden class="absolute inset-x-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-[12px] border border-line bg-white py-1 shadow-xl"></div>
+          </form>
+        <div class="ml-auto flex items-center gap-1 lg:ml-0 lg:gap-4">
+          <div class="hidden text-right leading-tight sm:block">
+            <a href={`tel:${SITE.phones[0].tel}`} class="mono block text-[16px] font-bold text-ink hover:text-cold">{SITE.phones[0].label}</a>
+            <a href={url('/backcall/')} class="text-[12px] font-medium text-cold hover:underline">Замовити дзвінок</a>
+          </div>
+          <a href={url('/cart/')} class="relative rounded-[10px] p-2.5 text-ink hover:bg-paper-2" aria-label="Кошик">
+            <Icon name="cart" class="h-6 w-6" />
+            <span data-cart-count class="absolute top-0.5 right-0.5 hidden min-w-[18px] rounded-full bg-heat px-1 text-center text-[11px] leading-[18px] font-bold text-white">0</span>
+          </a>
+        </div>
+      </div>
+      <div class="container-x pb-3 lg:hidden">
+        <form data-search role="search" class="relative block">
+            <label class="sr-only" for="q-m">Пошук</label>
+            <input id="q-m" type="search" autocomplete="off" placeholder="Пошук: модель, серія, наприклад Arctic 12" class="h-11 w-full rounded-[10px] border border-line bg-paper-2 pr-4 pl-10 text-[15px] placeholder:text-mute focus:border-cold focus:bg-white focus:outline-none" />
+            <svg class="pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <div data-search-results hidden class="absolute inset-x-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-[12px] border border-line bg-white py-1 shadow-xl"></div>
+          </form>
+      </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Меню">
+      <div class="absolute inset-0 bg-ink/40" data-menu-close></div>
+      <div class="absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col overflow-y-auto bg-white">
+        <div class="flex h-16 items-center justify-between border-b border-line px-4">
+          <img src={url('/img/site/ch-logo.png')} alt="Cooper&Hunter" width="217" height="97" class="h-8 w-auto" />
+          <button type="button" class="p-2" data-menu-close aria-label="Закрити меню"><Icon name="close" class="h-6 w-6" /></button>
+        </div>
+        <div class="px-4 py-4">
+          <p class="mb-2 text-[12px] font-semibold tracking-wide text-mute uppercase">Каталог</p>
+          <ul>
+            {categories.map((c) => (
+              <li><a href={url(`/catalog/${c.slug}/`)} class="flex items-center gap-3 rounded-[10px] px-2 py-2 text-[15px] text-ink hover:bg-paper-2"><img src={url(`/img/site/${c.image}.webp`)} alt="" class="h-10 w-10 rounded-md object-contain" loading="lazy" /><span class="flex-1">{c.title}</span><span class="text-xs text-mute">{c.products.length}</span></a></li>
+            ))}
+          </ul>
+          <p class="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-mute uppercase">Покупцям</p>
+          <ul>
+            {nav.slice(1).map((n) => <li><a href={url(n.href)} class="block rounded-[10px] px-2 py-2.5 text-[15px] text-ink hover:bg-paper-2">{n.label}</a></li>)}
+            <li><a href={url('/backcall/')} class="block rounded-[10px] px-2 py-2.5 text-[15px] text-ink hover:bg-paper-2">Замовити дзвінок</a></li>
+          </ul>
+        </div>
+        <div class="mt-auto border-t border-line bg-paper-2 p-4">
+          {SITE.phones.map((p) => <a href={`tel:${p.tel}`} class="mono block py-1 text-[16px] font-semibold text-ink">{p.label}</a>)}
+          <p class="mt-2 text-sm text-mute">{SITE.address}<br />{SITE.hours}</p>
+        </div>
+      </div>
+    </div>
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <section class="mt-20 border-t border-line bg-paper-2">
+      <div class="container-x grid grid-cols-2 gap-6 py-8 lg:grid-cols-4">
+        {[
+          { i: 'shield', t: 'Офіційна гарантія', d: '2 роки, до 5 із сервісом' },
+          { i: 'wrench', t: 'Власний монтаж', d: 'від 8 500 грн, штатні майстри' },
+          { i: 'truck', t: 'Склад у Львові', d: 'доставка по Львову та області' },
+          { i: 'snow', t: 'Сервісний центр', d: 'чистка, ремонт, заправка' },
+        ].map((b) => (
+          <div class="flex items-start gap-3">
+            <Icon name={b.i} class="mt-0.5 h-7 w-7 shrink-0 text-cold" />
+            <div><p class="text-[15px] font-semibold text-ink">{b.t}</p><p class="text-[13px] text-mute">{b.d}</p></div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <footer class="bg-brand-900 text-[#c3cde0]">
+      <div class="container-x grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div>
+          <img src={url('/img/site/ch-logo.png')} alt="Cooper&Hunter" width="217" height="97" class="h-12 w-auto rounded-md bg-white p-1.5" loading="lazy" />
+          <p class="mt-4 text-[14px] leading-relaxed">Еко-СТ, офіційний дистриб'ютор Cooper&Hunter. Продаж, монтаж і сервіс кліматичної техніки у Львівській та Тернопільській областях.</p>
+          <a href={SITE.facebook} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 rounded-[10px] bg-white/10 px-3 py-2 text-sm text-white hover:bg-white/20"><Icon name="facebook" class="h-4 w-4" />Facebook</a>
+        </div>
+        <div>
+          <p class="mb-3 font-semibold text-white">Каталог</p>
+          <ul class="space-y-2 text-[14px]">{categories.map((c) => <li><a href={url(`/catalog/${c.slug}/`)} class="hover:text-white">{c.title}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="mb-3 font-semibold text-white">Покупцям</p>
+          <ul class="space-y-2 text-[14px]">
+            {nav.slice(1).map((n) => <li><a href={url(n.href)} class="hover:text-white">{n.label}</a></li>)}
+            <li><a href={url('/backcall/')} class="hover:text-white">Зворотний зв'язок</a></li>
+            <li><a href={url('/docs/cooper-hunter-catalog-2025.pdf')} class="hover:text-white" target="_blank" rel="noopener">Каталог 2025 (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mb-3 font-semibold text-white">Контакти</p>
+          {SITE.phones.map((p) => <a href={`tel:${p.tel}`} class="mono block py-0.5 text-[17px] font-semibold text-white hover:underline">{p.label}</a>)}
+          <p class="mt-3 text-[14px]">Сервіс: <a href={`tel:${SITE.service[0].tel}`} class="mono font-semibold text-white">{SITE.service[0].label}</a></p>
+          <p class="mt-3 text-[14px] leading-relaxed">{SITE.address}<br />{SITE.hours}</p>
+          <a href={url('/backcall/')} class="btn-accent mt-4 !min-h-11">Замовити дзвінок</a>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="container-x flex flex-col gap-2 py-5 text-[12px] text-[#93a1bd] sm:flex-row sm:justify-between">
+          <span>© {new Date().getFullYear()} Cooper&Hunter Львів, Еко-СТ</span>
+          <span>Ціни в гривнях, наявність оновлюється щодня</span>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-line bg-white px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden" aria-label="Швидкі дії">
+      <a href={url('/catalog/')} class="flex h-12 items-center justify-center gap-1.5 rounded-[10px] bg-paper-2 text-[13px] font-semibold text-ink"><Icon name="grid" class="h-5 w-5" />Каталог</a>
+      <a href={`tel:${SITE.phones[0].tel}`} class="flex h-12 items-center justify-center gap-1.5 rounded-[10px] bg-heat text-[13px] font-semibold text-white"><Icon name="phone" class="h-5 w-5" />Дзвінок</a>
+      <a href={url('/cart/')} class="relative flex h-12 items-center justify-center gap-1.5 rounded-[10px] bg-paper-2 text-[13px] font-semibold text-ink"><Icon name="cart" class="h-5 w-5" />Кошик<span data-cart-count class="hidden min-w-[18px] rounded-full bg-heat px-1 text-center text-[11px] leading-[18px] text-white">0</span></a>
+    </nav>
+
+    <div id="toast" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 lg:bottom-8" aria-live="polite"></div>
+
+    <script>
+      import { initCart } from '../scripts/cart';
+      import { initMenu } from '../scripts/menu';
+      import { initSearch } from '../scripts/search';
+      initMenu();
+      initSearch();
+      initCart();
+    </script>
+  </body>
+</html>
