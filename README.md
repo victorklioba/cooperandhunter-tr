@@ -11,6 +11,7 @@
 - VPS: усі імена окремі (`/opt/cooperandhunter-tr`, користувач і таймери `cooperandhunter-tr-*`, `cooperandhunter-tr.conf`), тож сайт можна ставити на той самий сервер, що й львівський. Щоденна збірка о 05:20 UTC.
 
 - Запуск на VPS: [коротка інструкція](docs/VPS-QUICKSTART.md) і [детальна інструкція](docs/VPS.md)
+- Оновлення сайту на VPS: [docs/VPS.md, розділ 6](docs/VPS.md#6-як-оновити-сайт-на-vps)
 - Публікація на GitHub Pages: розділ [Деплой на GitHub Pages](#деплой-на-github-pages)
 
 ## Що змінилося порівняно зі старим сайтом
@@ -33,6 +34,8 @@ git remote add lviv https://github.com/victorklioba/cooperandhunter.git   # од
 git fetch lviv
 git merge lviv/main
 ```
+
+Львівські PR мерджаться через squash. Якщо PR переносили сюди заздалегідь (злиттям його гілки), то після мерджу у Львові зафіксуй це без змін коду: `git merge -s ours lviv/main`, інакше наступний merge повторить ті самі конфлікти.
 
 Тернопільські відмінності зібрані в кількох місцях, і при конфлікті в них лишається тернопільська версія:
 
@@ -114,7 +117,13 @@ curl -fsSL https://raw.githubusercontent.com/victorklioba/cooperandhunter-tr/mai
   | sudo DOMAIN=cooperandhunter.ternopil.ua EMAIL=твоя@пошта bash
 ```
 
-Деталі: [docs/VPS-QUICKSTART.md](docs/VPS-QUICKSTART.md), [docs/VPS.md](docs/VPS.md).
+Оновити сайт зараз (нові коміти в `main` і так з'являються самі за ~10 хв):
+
+```bash
+sudo systemctl start cooperandhunter-tr-build
+```
+
+Деталі: [docs/VPS-QUICKSTART.md](docs/VPS-QUICKSTART.md), [docs/VPS.md](docs/VPS.md) (оновлення: розділ 6).
 
 ## Налаштування
 
