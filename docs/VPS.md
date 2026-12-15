@@ -13,10 +13,13 @@ GitHub (main) ──git fetch──> /opt/cooperandhunter-tr/src ──npm run b
                          /var/www/cooperandhunter-tr/current ──> (symlink на останню версію)
                                                                           │
                                                        nginx :80/:443 ──> відвідувач
-Браузер ──(ціни наживо, кошик, форми)──> api.cooperandhunter.lviv.ua (бекенд, без змін)
+Браузер ──(ціни наживо, кошик)──> api.cooperandhunter.lviv.ua (бекенд, без змін)
+Браузер ──(заявки з форм)──> nginx /api/mail/ ──> mailer (127.0.0.1:8787) ──SMTP──> пошта
 ```
 
-- Node.js потрібен лише під час збірки (18-60 секунд, до ~500 МБ RAM).
+Заявки з форм надсилає листом через SMTP маленький сервіс `mailer/` (Node.js, systemd `cooperandhunter-mailer`). Налаштування і пароль у `/etc/cooperandhunter-mail.env`, інструкція в [MAIL.md](MAIL.md).
+
+- Node.js потрібен під час збірки (18-60 секунд, до ~500 МБ RAM) і для поштового сервісу (~40 МБ RAM).
 - Кожна збірка кладеться в окрему папку `releases/<дата-час>`, а `current` перемикається атомарно. Якщо збірка впала, сайт лишається на попередній версії.
 - Зберігаються 5 останніх версій, на будь-яку можна відкотитися однією командою.
 - Бекенд не змінюється. Браузер звертається до нього напряму (CORS дозволений для будь-якого домену).
@@ -66,7 +69,7 @@ npm-залежності проєкту (ставляться автоматич
 - SSH-доступ до VPS користувачем з `sudo`.
 - Доступ до DNS домену `cooperandhunter.ternopil.ua` (панель реєстратора або Cloudflare).
 - Email для Let's Encrypt (на нього приходять попередження про закінчення сертифіката).
-- Доступ з VPS до `github.com`, `registry.npmjs.org`, `deb.nodesource.com`, `api.cooperandhunter.lviv.ua`.
+- Доступ з VPS до `github.com`, `registry.npmjs.org`, `deb.nodesource.com`, `api.cooperandhunter.lviv.ua` і до SMTP-сервера пошти (`smtppro.zoho.eu`, порт 465).
 - GitHub-токени не потрібні: репозиторій публічний, код береться через HTTPS.
 
 ## 3. Підготовка DNS
@@ -339,5 +342,9 @@ deploy/cooperandhunter-tr.env.example     приклад /etc/cooperandhunter-tr
 deploy/nginx/cooperandhunter-tr.conf      конфіг nginx (кеш, gzip, заголовки безпеки, www → без www)
 deploy/systemd/cooperandhunter-tr-build.* щоденна повна збірка о 05:20 UTC
 deploy/systemd/cooperandhunter-tr-pull.*  перевірка нових комітів кожні 10 хв
+deploy/systemd/cooperandhunter-tr-mailer* пошта для заявок і її перезапуск після оновлення
+deploy/mail.env.example                   приклад /etc/cooperandhunter-tr-mail.env (без пароля)
+deploy/mail-check.sh                      перевірка SMTP і пробний лист
+mailer/                                   сервіс, що надсилає заявки через SMTP (docs/MAIL.md)
 .nvmrc, package.json (engines)         версія Node.js
 ```

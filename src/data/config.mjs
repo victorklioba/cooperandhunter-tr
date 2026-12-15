@@ -26,3 +26,7 @@ export const PHONES = [
   { label: '+38 (098) 109-49-39', tel: '+380981094939', note: 'Продаж і консультації' },
 ];
 export const HOURS = 'пн-пт 9:00-17:00, сб-нд вихідний';
+
+// Поштовий сервіс для форм (mailer/, лист через SMTP). На VPS deploy.sh задає /api/mail (той самий домен),
+// інші збірки (GitHub Pages, локально) шлють заявки на сервіс львівського VPS.
+export const MAIL = ((typeof process !== 'undefined' && process.env.MAIL_ENDPOINT) || 'https://cooperandhunter.lviv.ua/api/mail').replace(/\/$/, '');
