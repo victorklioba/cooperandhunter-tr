@@ -2,6 +2,11 @@
 // Ціни в API зберігаються в USD, як і на попередньому сайті.
 export const RATE = 46;
 
+// Бекенд каталогу, кошика і форм. Попередній тернопільський сайт теж працював через
+// львівський бекенд. Коли буде окремий тернопільський, задати CH_API під час збірки
+// (GitHub Variables або /etc/cooperandhunter-tr.env), код міняти не треба.
+export const API = (typeof process !== 'undefined' && process.env.CH_API) || 'https://api.cooperandhunter.lviv.ua/api/v1';
+
 // Місто і контакти тернопільського сайту. Усі згадки міста в текстах, SEO,
 // schema.org, llms.txt і маніфесті беруться звідси.
 export const CITY = {

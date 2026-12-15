@@ -5,7 +5,7 @@ import { categories, slugify } from '../src/data/categories.mjs';
 import { RATE, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../src/data/config.mjs';
 
 const site = (process.env.SITE_URL || 'https://victorklioba.github.io').replace(/\/$/, '');
-const base = (process.env.BASE_PATH || '/cooperandhunter').replace(/\/$/, '');
+const base = (process.env.BASE_PATH || '/cooperandhunter-tr').replace(/\/$/, '');
 const dist = new URL('../dist/', import.meta.url).pathname;
 const catalog = JSON.parse(await readFile(new URL('../src/data/catalog.json', import.meta.url), 'utf8'));
 // Локальні розділи (не з бекенду), як у src/lib/catalog.ts

@@ -5,8 +5,8 @@
 ## Чим відрізняється від львівського сайту
 
 - Місто, адреса, телефони, графік: `src/data/config.mjs` (`CITY`, `ADDRESS`, `PHONES`, `HOURS`). Звідти їх беруть сторінки, SEO-заголовки, schema.org, FAQ, llms.txt, маніфест і OG-прев'ю.
-- Решта (сервісні телефони, Facebook, Google Analytics, адреса API): `SITE` у `src/lib/site.ts`. GA вимкнено, поки немає окремого потоку для Тернополя (`gaId`).
-- Замовлення і запити дзвінка йдуть у той самий бекенд, що й зі Львова. У текст повідомлення додається позначка `[Сайт: Тернопіль]` (`FORM_TAG` у `src/scripts/forms.ts`).
+- Решта (сервісні телефони, Facebook, Google Analytics): `SITE` у `src/lib/site.ts`. Адреса бекенду: `API` у `src/data/config.mjs`, перевизначається змінною `CH_API` під час збірки. GA вимкнено, поки немає окремого потоку для Тернополя (`gaId`).
+- Замовлення і запити дзвінка поки йдуть у той самий бекенд, що й зі Львова (так працював і попередній тернопільський сайт). У текст повідомлення додається позначка `[Сайт: Тернопіль]` (`FORM_TAG` у `src/scripts/forms.ts`).
 - Карта будується за адресою (Google Maps без ключа).
 - VPS: усі імена окремі (`/opt/cooperandhunter-tr`, користувач і таймери `cooperandhunter-tr-*`, `cooperandhunter-tr.conf`), тож сайт можна ставити на той самий сервер, що й львівський. Щоденна збірка о 05:20 UTC.
 - Щоб перенести зміни зі львівського репозиторію: `git remote add lviv https://github.com/victorklioba/cooperandhunter.git && git fetch lviv && git merge lviv/main`, конфлікти будуть лише в місцях з контактами.
@@ -77,7 +77,7 @@ npm run build:offline  # збірка з наявного знімка catalog.j
 
 `.github/workflows/deploy.yml` збирає і публікує сайт при push у `main`, щодня о 05:00 UTC (оновлення цін і наявності) і вручну (Actions → Run workflow).
 
-У налаштуваннях репозиторію: **Settings → Pages → Source: GitHub Actions**, потім **Settings → Secrets and variables → Actions → Variables**: `DEPLOY_PAGES=true`. Без цієї змінної workflow лише збирає і перевіряє сайт, але не публікує (Pages для приватного репозиторію доступні тільки на платному плані GitHub).
+У налаштуваннях репозиторію: **Settings → Pages → Source: GitHub Actions**, потім **Settings → Secrets and variables → Actions → Variables**: `DEPLOY_PAGES=true`. Без цієї змінної workflow лише збирає і перевіряє сайт, але не публікує (щоб копія не публікувалась, доки сайт не готовий).
 
 Власний домен на Pages:
 

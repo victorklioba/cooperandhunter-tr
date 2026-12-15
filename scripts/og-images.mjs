@@ -8,7 +8,7 @@ import { CITY } from '../src/data/config.mjs';
 const dist = new URL('../dist/', import.meta.url).pathname;
 const pub = new URL('../public/', import.meta.url).pathname;
 const W = 1200, H = 630;
-const PHOTOS = new Set(['site__showroom-wall', 'site__showroom-lounge', 'site__store', 'site__store1', 'site__interior']);
+const PHOTOS = new Set(['site__office-tr-1', 'site__office-tr-2', 'site__store', 'site__store1', 'site__interior']);
 
 async function htmlFiles(dir) {
   const out = [];

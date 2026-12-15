@@ -6,7 +6,7 @@ import { writeFile, readFile, mkdir, copyFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { categories } from '../src/data/categories.mjs';
 
-const API = process.env.CH_API || 'https://api.cooperandhunter.lviv.ua/api/v1';
+import { API } from '../src/data/config.mjs';
 const OUT = new URL('../src/data/catalog.json', import.meta.url);
 const FALLBACK = process.env.CATALOG_FALLBACK || '';
 

@@ -1,4 +1,4 @@
-import { RATE, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../data/config.mjs';
+import { RATE, API, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../data/config.mjs';
 
 const MAP_QUERY = encodeURIComponent(`${CITY.street}, ${CITY.name}`);
 
@@ -10,8 +10,10 @@ export const SITE = {
   tagline: `Кондиціонери Cooper&Hunter з офіційною гарантією ${CITY.in}`,
   address: ADDRESS,
   street: CITY.street,
-  // Карта за адресою (без ключа API); точні координати додамо в schema.org, коли будуть
-  mapEmbed: `https://www.google.com/maps?q=${MAP_QUERY}&hl=uk&z=16&output=embed`,
+  // Карта і координати офісу з попереднього тернопільського сайту (мітка «Еко-СТ» у Google Maps)
+  geo: { lat: 49.5377712, lng: 25.6282669 },
+  mapEmbed:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2589.1791271677007!2d25.6282669!3d49.537771199999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473035fdfd3edb93%3A0xf06acb86f6cd876c!2z0JXQutC-LdCh0KI!5e0!3m2!1suk!2sua!4v1743761663072!5m2!1suk!2sua',
   mapLink: `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`,
   phones: PHONES,
   service: [
@@ -22,7 +24,7 @@ export const SITE = {
   openingHours: 'Mo-Fr 09:00-17:00',
   facebook: 'https://www.facebook.com/ecost.lv',
   globalNews: 'https://cooperandhunter.com/en/news/',
-  api: 'https://api.cooperandhunter.lviv.ua/api/v1',
+  api: API,
   rate: RATE,
   // Google Analytics: окремий потік для Тернополя. Порожньо = аналітика вимкнена.
   gaId: '',

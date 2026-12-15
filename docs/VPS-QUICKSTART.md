@@ -16,8 +16,6 @@
 
 ## 4 кроки
 
-> **Репозиторій приватний.** Команда `curl ... raw.githubusercontent.com` і `git clone` по HTTPS без доступу не спрацюють. Два варіанти: зробити репозиторій публічним (як львівський, секретів у коді немає), або додати на VPS deploy key (Settings → Deploy keys, лише читання) і запускати скрипт з копії: `sudo REPO_URL=git@github.com:victorklioba/cooperandhunter-tr.git DOMAIN=cooperandhunter.ternopil.ua EMAIL=... bash setup-vps.sh` (ключ має лежати в `/opt/cooperandhunter-tr/.ssh/`).
->
 > **Той самий VPS, що й львівський сайт:** можна. Папки, користувач, конфіг nginx і таймери мають окремі імена (`cooperandhunter-tr`), збірка о 05:20 UTC, щоб не збігатися зі Львовом.
 
 1. **DNS.** У реєстратора домену: A-запис `@` і `www` на IP VPS. Запис `api` не чіпати (це бекенд).
