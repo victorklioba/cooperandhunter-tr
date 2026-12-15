@@ -101,7 +101,7 @@ npm run build:offline  # збірка з наявного знімка catalog.j
 
 `.github/workflows/deploy.yml` збирає і публікує сайт при push у `main`, щодня о 05:00 UTC (оновлення цін і наявності) і вручну (Actions → Run workflow).
 
-У налаштуваннях репозиторію: **Settings → Pages → Source: GitHub Actions**, потім **Settings → Secrets and variables → Actions → Variables**: `DEPLOY_PAGES=true`. Без цієї змінної workflow лише збирає і перевіряє сайт, але не публікує (щоб копія не публікувалась, доки сайт не готовий).
+У налаштуваннях репозиторію: **Settings → Pages → Source: GitHub Actions** (увімкнено). Щоб тимчасово зупинити публікацію, задай у **Settings → Secrets and variables → Actions → Variables** `DEPLOY_PAGES=false`.
 
 Власний домен на Pages:
 

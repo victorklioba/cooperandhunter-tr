@@ -48,8 +48,8 @@ jobs:
 
   deploy:
     needs: build
-    # Публікація лише коли Pages увімкнено: Settings → Variables → DEPLOY_PAGES=true
-    if: vars.DEPLOY_PAGES == 'true'
+    # Pages увімкнено. Щоб тимчасово не публікувати: Settings → Variables → DEPLOY_PAGES=false
+    if: vars.DEPLOY_PAGES != 'false'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
