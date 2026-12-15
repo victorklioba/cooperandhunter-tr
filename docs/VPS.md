@@ -7,10 +7,10 @@
 Сайт статичний: Astro під час збірки бере каталог з бекенду `api.cooperandhunter.lviv.ua` і генерує готові HTML-сторінки (146 сторінок, ~140 сторінок-переадресацій зі старих URL, ~94 МБ разом з фото і PDF). На VPS не працює жоден Node-сервер: nginx просто віддає файли з папки.
 
 ```
-GitHub (main) ──git fetch──> /opt/cooperandhunter/src ──npm run build──> dist/
+GitHub (main) ──git fetch──> /opt/cooperandhunter-tr/src ──npm run build──> dist/
                                                                           │ копія
-                         /var/www/cooperandhunter/releases/20261215-050012/
-                         /var/www/cooperandhunter/current ──> (symlink на останню версію)
+                         /var/www/cooperandhunter-tr/releases/20261215-050012/
+                         /var/www/cooperandhunter-tr/current ──> (symlink на останню версію)
                                                                           │
                                                        nginx :80/:443 ──> відвідувач
 Браузер ──(ціни наживо, кошик, форми)──> api.cooperandhunter.lviv.ua (бекенд, без змін)
@@ -64,7 +64,7 @@ npm-залежності проєкту (ставляться автоматич
 ### Доступи і дані
 
 - SSH-доступ до VPS користувачем з `sudo`.
-- Доступ до DNS домену `cooperandhunter.lviv.ua` (панель реєстратора або Cloudflare).
+- Доступ до DNS домену `cooperandhunter.ternopil.ua` (панель реєстратора або Cloudflare).
 - Email для Let's Encrypt (на нього приходять попередження про закінчення сертифіката).
 - Доступ з VPS до `github.com`, `registry.npmjs.org`, `deb.nodesource.com`, `api.cooperandhunter.lviv.ua`.
 - GitHub-токени не потрібні: репозиторій публічний, код береться через HTTPS.
@@ -75,7 +75,7 @@ npm-залежності проєкту (ставляться автоматич
 
 | Тип | Ім'я | Значення |
 |---|---|---|
-| A | `@` (cooperandhunter.lviv.ua) | IPv4 сервера |
+| A | `@` (cooperandhunter.ternopil.ua) | IPv4 сервера |
 | A | `www` | IPv4 сервера |
 | AAAA | `@`, `www` | IPv6 сервера (якщо є, інакше не створюй) |
 
@@ -83,11 +83,11 @@ npm-залежності проєкту (ставляться автоматич
 
 Якщо домен раніше налаштовували під GitHub Pages (CNAME на `victorklioba.github.io`), заміни ці записи на A-записи VPS.
 
-Перевірка з будь-якого комп'ютера: `dig +short cooperandhunter.lviv.ua` має повернути IP сервера.
+Перевірка з будь-якого комп'ютера: `dig +short cooperandhunter.ternopil.ua` має повернути IP сервера.
 
 ### Якщо домен у Cloudflare
 
-Домен `cooperandhunter.lviv.ua` обслуговує Cloudflare. Записи з помаранчевою хмаркою (Proxied) показують назовні IP Cloudflare, а не сервера, тому `dig` поверне адреси `104.21.x.x` / `172.67.x.x`. Це нормально.
+Домен `cooperandhunter.ternopil.ua` обслуговує Cloudflare. Записи з помаранчевою хмаркою (Proxied) показують назовні IP Cloudflare, а не сервера, тому `dig` поверне адреси `104.21.x.x` / `172.67.x.x`. Це нормально.
 
 Обов'язково:
 
@@ -104,8 +104,8 @@ npm-залежності проєкту (ставляться автоматич
 Підключись до сервера (`ssh user@IP`) і виконай:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/victorklioba/cooperandhunter/main/deploy/setup-vps.sh \
-  | sudo DOMAIN=cooperandhunter.lviv.ua EMAIL=твоя@пошта ENABLE_UFW=1 bash
+curl -fsSL https://raw.githubusercontent.com/victorklioba/cooperandhunter-tr/main/deploy/setup-vps.sh \
+  | sudo DOMAIN=cooperandhunter.ternopil.ua EMAIL=твоя@пошта ENABLE_UFW=1 bash
 ```
 
 Скрипт по черзі:
@@ -113,8 +113,8 @@ curl -fsSL https://raw.githubusercontent.com/victorklioba/cooperandhunter/main/d
 1. Перевіряє, що в nginx ще немає іншого сайту з цим доменом (наприклад, старого). Якщо є, зупиняється з підказкою.
 2. Ставить git, nginx, certbot, Node.js 22.
 3. Додає swap 2 ГБ, якщо RAM менше 1,8 ГБ і swap немає.
-4. Створює системного користувача `cooperandhunter` (без входу по SSH) і папки `/opt/cooperandhunter`, `/var/www/cooperandhunter`.
-5. Пише налаштування в `/etc/cooperandhunter.env`.
+4. Створює системного користувача `cooperandhunter-tr` (без входу по SSH) і папки `/opt/cooperandhunter-tr`, `/var/www/cooperandhunter-tr`.
+5. Пише налаштування в `/etc/cooperandhunter-tr.env`.
 6. Клонує репозиторій і робить першу збірку.
 7. Встановлює конфіг nginx і вимикає стандартну сторінку "Welcome to nginx".
 8. Вмикає таймери оновлення.
@@ -136,51 +136,51 @@ sudo apt install -y nodejs
 node -v        # має бути v22.23.4 або новіше
 
 # 2. Користувач і папки
-sudo useradd --system --home-dir /opt/cooperandhunter --create-home --shell /usr/sbin/nologin cooperandhunter
-sudo install -d -o cooperandhunter -g cooperandhunter /var/www/cooperandhunter/releases
+sudo useradd --system --home-dir /opt/cooperandhunter-tr --create-home --shell /usr/sbin/nologin cooperandhunter-tr
+sudo install -d -o cooperandhunter-tr -g cooperandhunter-tr /var/www/cooperandhunter-tr/releases
 
 # 3. Код і налаштування
-sudo -u cooperandhunter git clone https://github.com/victorklioba/cooperandhunter.git /opt/cooperandhunter/src
-sudo cp /opt/cooperandhunter/src/deploy/cooperandhunter.env.example /etc/cooperandhunter.env
-sudo nano /etc/cooperandhunter.env      # за потреби змінити SITE_URL
+sudo -u cooperandhunter-tr git clone https://github.com/victorklioba/cooperandhunter-tr.git /opt/cooperandhunter-tr/src
+sudo cp /opt/cooperandhunter-tr/src/deploy/cooperandhunter-tr.env.example /etc/cooperandhunter-tr.env
+sudo nano /etc/cooperandhunter-tr.env      # за потреби змінити SITE_URL
 
 # 4. Перша збірка
-sudo -u cooperandhunter env HOME=/opt/cooperandhunter /opt/cooperandhunter/src/deploy/deploy.sh
+sudo -u cooperandhunter-tr env HOME=/opt/cooperandhunter-tr /opt/cooperandhunter-tr/src/deploy/deploy.sh
 
 # 5. nginx
-sudo cp /opt/cooperandhunter/src/deploy/nginx/cooperandhunter.conf /etc/nginx/sites-available/
-sudo ln -s /etc/nginx/sites-available/cooperandhunter.conf /etc/nginx/sites-enabled/
+sudo cp /opt/cooperandhunter-tr/src/deploy/nginx/cooperandhunter-tr.conf /etc/nginx/sites-available/
+sudo ln -s /etc/nginx/sites-available/cooperandhunter-tr.conf /etc/nginx/sites-enabled/
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 
 # 6. Автооновлення
-sudo cp /opt/cooperandhunter/src/deploy/systemd/cooperandhunter-* /etc/systemd/system/
+sudo cp /opt/cooperandhunter-tr/src/deploy/systemd/cooperandhunter-tr-* /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now cooperandhunter-build.timer cooperandhunter-pull.timer
+sudo systemctl enable --now cooperandhunter-tr-build.timer cooperandhunter-tr-pull.timer
 
 # 7. HTTPS (після того, як DNS вказує на сервер)
-sudo certbot --nginx -d cooperandhunter.lviv.ua -d www.cooperandhunter.lviv.ua --redirect -m твоя@пошта --agree-tos -n
+sudo certbot --nginx -d cooperandhunter.ternopil.ua -d www.cooperandhunter.ternopil.ua --redirect -m твоя@пошта --agree-tos -n
 ```
 
 ## 5. Перевірка після запуску
 
-- [ ] `https://cooperandhunter.lviv.ua` відкривається, замок у браузері зелений.
-- [ ] `http://...` і `https://www...` перенаправляють на `https://cooperandhunter.lviv.ua`.
+- [ ] `https://cooperandhunter.ternopil.ua` відкривається, замок у браузері зелений.
+- [ ] `http://...` і `https://www...` перенаправляють на `https://cooperandhunter.ternopil.ua`.
 - [ ] Каталог, сторінка товару, пошук у шапці працюють; ціни відображаються.
 - [ ] Кошик: додати товар, оформити (перевір, що лист дійшов магазину).
 - [ ] Форма "Передзвоніть мені" надсилається.
 - [ ] Старий URL, наприклад `/catalog/Wall_Conditioners/`, відкривається і перенаправляє.
-- [ ] `https://cooperandhunter.lviv.ua/robots.txt` і `/sitemap-index.xml` містять правильний домен.
-- [ ] `systemctl list-timers 'cooperandhunter-*'` показує два таймери.
+- [ ] `https://cooperandhunter.ternopil.ua/robots.txt` і `/sitemap-index.xml` містять правильний домен.
+- [ ] `systemctl list-timers 'cooperandhunter-tr-*'` показує два таймери.
 - [ ] `sudo certbot renew --dry-run` проходить без помилок.
 
 ## 6. Як сайт оновлюється
 
 | Подія | Що відбувається | Механізм |
 |---|---|---|
-| Щодня о 05:00 UTC (07:00 за Києвом взимку) | повна збірка з свіжими цінами і наявністю | `cooperandhunter-build.timer` |
-| Новий коміт у `main` | збірка протягом ~10 хвилин | `cooperandhunter-pull.timer` перевіряє GitHub кожні 10 хв |
-| Вручну | збірка одразу | `sudo systemctl start cooperandhunter-build` |
+| Щодня о 05:20 UTC (07:20 за Києвом взимку) | повна збірка з свіжими цінами і наявністю | `cooperandhunter-tr-build.timer` |
+| Новий коміт у `main` | збірка протягом ~10 хвилин | `cooperandhunter-tr-pull.timer` перевіряє GitHub кожні 10 хв |
+| Вручну | збірка одразу | `sudo systemctl start cooperandhunter-tr-build` |
 
 Ціни й наявність додатково оновлюються в браузері при відкритті сторінки, тож щоденна збірка потрібна для пошуковиків і швидкого першого показу.
 
@@ -190,20 +190,20 @@ sudo certbot --nginx -d cooperandhunter.lviv.ua -d www.cooperandhunter.lviv.ua -
 
 ```bash
 # Логи останніх збірок
-journalctl -u cooperandhunter-build -u cooperandhunter-pull -n 100 --no-pager
+journalctl -u cooperandhunter-tr-build -u cooperandhunter-tr-pull -n 100 --no-pager
 
 # Коли наступні запуски
-systemctl list-timers 'cooperandhunter-*'
+systemctl list-timers 'cooperandhunter-tr-*'
 
 # Перезібрати зараз
-sudo systemctl start cooperandhunter-build
+sudo systemctl start cooperandhunter-tr-build
 
 # Список версій і відкат
-sudo -u cooperandhunter /opt/cooperandhunter/src/deploy/rollback.sh --list
-sudo -u cooperandhunter /opt/cooperandhunter/src/deploy/rollback.sh             # на одну назад
-sudo -u cooperandhunter /opt/cooperandhunter/src/deploy/rollback.sh 20261215-050012
+sudo -u cooperandhunter-tr /opt/cooperandhunter-tr/src/deploy/rollback.sh --list
+sudo -u cooperandhunter-tr /opt/cooperandhunter-tr/src/deploy/rollback.sh             # на одну назад
+sudo -u cooperandhunter-tr /opt/cooperandhunter-tr/src/deploy/rollback.sh 20261215-050012
 # Після відкату автоматичні збірки на паузі. Коли main виправлено:
-sudo rm /var/www/cooperandhunter/HOLD && sudo systemctl start cooperandhunter-build
+sudo rm /var/www/cooperandhunter-tr/HOLD && sudo systemctl start cooperandhunter-tr-build
 
 # Логи nginx
 sudo tail -f /var/log/nginx/access.log /var/log/nginx/error.log
@@ -215,44 +215,44 @@ sudo certbot renew --dry-run
 
 Сертифікат Let's Encrypt діє 90 днів і продовжується автоматично (`certbot.timer`).
 
-Конфіг nginx віддає заголовки безпеки, зокрема HSTS і Content-Security-Policy. CSP дозволяє лише сам сайт, бекенд каталогу, Google Analytics, карту Google і YouTube. Якщо додаєш на сайт новий зовнішній сервіс (чат, піксель, віджет), допиши його домен у `Content-Security-Policy` в `deploy/nginx/cooperandhunter.conf`, інакше браузер його заблокує.
+Конфіг nginx віддає заголовки безпеки, зокрема HSTS і Content-Security-Policy. CSP дозволяє лише сам сайт, бекенд каталогу, Google Analytics, карту Google і YouTube. Якщо додаєш на сайт новий зовнішній сервіс (чат, піксель, віджет), допиши його домен у `Content-Security-Policy` в `deploy/nginx/cooperandhunter-tr.conf`, інакше браузер його заблокує.
 
 Після оновлення скриптів у репозиторії (`deploy/systemd`, `deploy/nginx`) перезапусти `setup-vps.sh` або скопіюй файли вручну: таймери й nginx беруть свої копії з `/etc`. Сам `deploy.sh` оновлюється автоматично разом з кодом.
 
-## 8. Налаштування (`/etc/cooperandhunter.env`)
+## 8. Налаштування (`/etc/cooperandhunter-tr.env`)
 
 | Змінна | Типово | Значення |
 |---|---|---|
-| `SITE_URL` | `https://cooperandhunter.lviv.ua` | адреса сайту для canonical, sitemap, Open Graph |
+| `SITE_URL` | `https://cooperandhunter.ternopil.ua` | адреса сайту для canonical, sitemap, Open Graph |
 | `BASE_PATH` | `/` | шлях сайту на домені (на VPS завжди `/`) |
 | `REPO_URL` | GitHub-репозиторій | звідки брати код |
 | `BRANCH` | `main` | яку гілку публікувати |
 | `CH_API` | `https://api.cooperandhunter.lviv.ua/api/v1` | бекенд каталогу |
 | `KEEP_RELEASES` | `5` | скільки версій зберігати для відкату |
 
-Після зміни: `sudo systemctl start cooperandhunter-build`.
+Після зміни: `sudo systemctl start cooperandhunter-tr-build`.
 
 ## 9. GitHub Pages і VPS разом
 
-Workflow `.github/workflows/deploy.yml` і далі публікує копію на `victorklioba.github.io/cooperandhunter/`. Щоб пошуковики не бачили дві різні адреси, після переїзду на VPS обери одне:
+Workflow `.github/workflows/deploy.yml` і далі публікує копію на `victorklioba.github.io/cooperandhunter-tr/`. Щоб пошуковики не бачили дві різні адреси, після переїзду на VPS обери одне:
 
 - вимкнути Pages: Settings → Pages → Source: None, і вимкнути workflow (Actions → Deploy to GitHub Pages → Disable); або
-- залишити Pages як резервну копію, але задати в Settings → Secrets and variables → Actions → Variables `SITE_URL=https://cooperandhunter.lviv.ua`, тоді canonical на копії вказуватиме на основний домен.
+- залишити Pages як резервну копію, але задати в Settings → Secrets and variables → Actions → Variables `SITE_URL=https://cooperandhunter.ternopil.ua`, тоді canonical на копії вказуватиме на основний домен.
 
 ## 10. Типові проблеми
 
 | Симптом | Причина і рішення |
 |---|---|
 | "Забагато переспрямувань" / `ERR_TOO_MANY_REDIRECTS`, `curl -I https://домен/` дає 301 на ту саму адресу | Cloudflare у режимі SSL Flexible. Переключи SSL/TLS → Overview → Full (strict) і зроби Purge Everything (див. розділ 3). Перевіряй у приватній вкладці. |
-| Помилка Cloudflare 526 або 525 | Cloudflare у Full (strict), а на сервері немає дійсного сертифіката. Тимчасово сіра хмарка, `sudo certbot --nginx -d cooperandhunter.lviv.ua -d www.cooperandhunter.lviv.ua --redirect`, потім знову помаранчева. |
-| `Помилка: у /etc/nginx вже є сайт з доменом` | На сервері вже налаштований інший сайт з цим доменом (наприклад, старий). Перевір `grep -rn cooperandhunter.lviv.ua /etc/nginx`, вимкни старий конфіг або запусти з `FORCE=1`. |
+| Помилка Cloudflare 526 або 525 | Cloudflare у Full (strict), а на сервері немає дійсного сертифіката. Тимчасово сіра хмарка, `sudo certbot --nginx -d cooperandhunter.ternopil.ua -d www.cooperandhunter.ternopil.ua --redirect`, потім знову помаранчева. |
+| `Помилка: у /etc/nginx вже є сайт з доменом` | На сервері вже налаштований інший сайт з цим доменом (наприклад, старий). Перевір `grep -rn cooperandhunter.ternopil.ua /etc/nginx`, вимкни старий конфіг або запусти з `FORCE=1`. |
 | certbot: `Timeout during connect` / `NXDOMAIN` | DNS ще не оновився або порт 80 закритий у фаєрволі хостера. Перевір `dig +short`, відкрий 80/443 у панелі хостера і повтори команду certbot. |
 | Збірка падає з `JavaScript heap out of memory` або процес вбито | Мало RAM. Перевір `free -h`, додай swap (скрипт робить це сам при RAM < 1,8 ГБ). |
 | `npm ci` падає на `sharp` | Немає доступу до GitHub/npm або незвичайна архітектура. Перевір мережу з сервера: `curl -I https://registry.npmjs.org`. |
 | `Unsupported engine` / помилка Astro про версію Node | Старий Node з репозиторію Ubuntu. Встанови з NodeSource (див. розділ 4Б), `node -v` має бути ≥ 22.23.4. |
 | Сайт відкривається, але ціни "0" або старі | Бекенд недоступний з VPS. Перевір `curl -X POST https://api.cooperandhunter.lviv.ua/api/v1/getModels -H 'Content-Type: application/json' -d '{"subcategory":"Vital"}'`. |
-| Зміни з GitHub не з'являються | `journalctl -u cooperandhunter-pull -n 50`; часто це помилка збірки, сайт тоді лишається на попередній версії. |
-| 403/404 на всьому сайті | Немає жодної збірки: `ls -l /var/www/cooperandhunter/current`, запусти `sudo systemctl start cooperandhunter-build`. |
+| Зміни з GitHub не з'являються | `journalctl -u cooperandhunter-tr-pull -n 50`; часто це помилка збірки, сайт тоді лишається на попередній версії. |
+| 403/404 на всьому сайті | Немає жодної збірки: `ls -l /var/www/cooperandhunter-tr/current`, запусти `sudo systemctl start cooperandhunter-tr-build`. |
 
 ## 11. Файли в репозиторії
 
@@ -260,9 +260,9 @@ Workflow `.github/workflows/deploy.yml` і далі публікує копію 
 deploy/setup-vps.sh                    одноразове налаштування сервера
 deploy/deploy.sh                       збірка і атомарна публікація
 deploy/rollback.sh                     відкат на попередню версію
-deploy/cooperandhunter.env.example     приклад /etc/cooperandhunter.env
-deploy/nginx/cooperandhunter.conf      конфіг nginx (кеш, gzip, заголовки безпеки, www → без www)
-deploy/systemd/cooperandhunter-build.* щоденна повна збірка о 05:00 UTC
-deploy/systemd/cooperandhunter-pull.*  перевірка нових комітів кожні 10 хв
+deploy/cooperandhunter-tr.env.example     приклад /etc/cooperandhunter-tr.env
+deploy/nginx/cooperandhunter-tr.conf      конфіг nginx (кеш, gzip, заголовки безпеки, www → без www)
+deploy/systemd/cooperandhunter-tr-build.* щоденна повна збірка о 05:20 UTC
+deploy/systemd/cooperandhunter-tr-pull.*  перевірка нових комітів кожні 10 хв
 .nvmrc, package.json (engines)         версія Node.js
 ```

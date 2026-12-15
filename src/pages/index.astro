@@ -28,7 +28,7 @@ const sizing = [
   { m: '24', a: 'до 70 м²', d: 'зал, магазин, open space' },
 ];
 ---
-<Base title="Кондиціонери Cooper&Hunter у Львові з монтажем | Фірмовий магазин" description="Фірмовий магазин Cooper&Hunter у Львові: кондиціонери, мульти-спліт системи, теплові насоси та осушувачі з установкою. Офіційна гарантія до 5 років, монтаж від 8 500 грн, склад у Львові." jsonLd={faqLd()}>
+<Base title={`Кондиціонери Cooper&Hunter ${SITE.city.in} з монтажем | Офіційна гарантія`} description={`Кондиціонери Cooper&Hunter з офіційною гарантією ${SITE.city.in}: кондиціонери, мульти-спліт системи, теплові насоси та осушувачі з установкою. Гарантія до 5 років, монтаж від 8 500 грн.`} jsonLd={faqLd()}>
   <!-- Hero -->
   <section class="container-x pt-4 lg:pt-6">
     <div class="relative overflow-hidden rounded-[20px] bg-brand-900">
@@ -36,11 +36,11 @@ const sizing = [
       <div class="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/80 to-brand-900/30 lg:bg-gradient-to-r lg:from-brand-900 lg:via-brand-900/90 lg:to-transparent"></div>
       <div class="relative px-5 pt-40 pb-7 sm:px-10 sm:pt-56 lg:max-w-[640px] lg:px-12 lg:py-16">
         <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[13px] font-medium text-white backdrop-blur">Офіційний дистриб'ютор Cooper&Hunter</span>
-        <h1 class="mt-4 text-[1.9rem] leading-[1.12] font-bold text-white sm:text-[2.6rem] lg:text-[3rem]">Кондиціонери Cooper&Hunter з монтажем у Львові</h1>
+        <h1 class="mt-4 text-[1.9rem] leading-[1.12] font-bold text-white sm:text-[2.6rem] lg:text-[3rem]">Кондиціонери Cooper&Hunter з монтажем {SITE.city.in}</h1>
         <ul class="mt-5 space-y-2 text-[15px] text-white/90 sm:text-[16px]">
           <li class="flex gap-2.5"><Icon name="check" class="h-5 w-5 shrink-0 text-[#7fb0ff]" />Офіційна гарантія до 5 років</li>
           <li class="flex gap-2.5"><Icon name="check" class="h-5 w-5 shrink-0 text-[#7fb0ff]" />Монтаж власною бригадою від 8 500 грн</li>
-          <li class="flex gap-2.5"><Icon name="check" class="h-5 w-5 shrink-0 text-[#7fb0ff]" />{inStock} моделей на складі у Львові</li>
+          <li class="flex gap-2.5"><Icon name="check" class="h-5 w-5 shrink-0 text-[#7fb0ff]" />{inStock} моделей в наявності на складі</li>
         </ul>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
           <a href={url(`/catalog/${wall.slug}/`)} class="btn-accent">Обрати кондиціонер</a>
@@ -122,7 +122,7 @@ const sizing = [
           <a href={url('/installation/')} class="btn-ghost">Деталі та ціни</a>
         </div>
       </div>
-      <img src={url('/img/site/showroom-lounge.webp')} alt="Салон Cooper&Hunter у Львові" loading="lazy" width="1280" height="771" class="h-64 w-full object-cover lg:h-full" />
+      <img src={url('/img/site/showroom-lounge.webp')} alt="Кондиціонери Cooper&Hunter у шоурумі" loading="lazy" width="1280" height="771" class="h-64 w-full object-cover lg:h-full" />
     </div>
   </section>
 
@@ -172,9 +172,9 @@ const sizing = [
   <!-- SEO -->
   <section class="container-x pt-14">
     <div class="prose-ch columns-1 gap-10 text-[15px] lg:columns-2 [&>h2]:mt-0 [&>p]:break-inside-avoid">
-      <h2>Фірмовий магазин Cooper&Hunter у Львові</h2>
-      <p>Компанія <strong>Еко-СТ</strong> є офіційним дистриб'ютором <a href={url('/about/')}>Cooper&Hunter</a> і виконує професійний <a href={url('/installation/')}>монтаж</a> кондиціонерів та мульти-спліт систем у Львівській і Тернопільській областях.</p>
-      <p>Ви отримуєте повний цикл: підбір, доставку зі складу у Львові, встановлення, гарантійне і післягарантійне <a href={url('/warranty/')}>обслуговування</a>. Гарантію на техніку і монтаж дає одна компанія.</p>
+      <h2>Кондиціонери Cooper&Hunter {SITE.city.in}</h2>
+      <p>Компанія <strong>Еко-СТ</strong> є офіційним дистриб'ютором <a href={url('/about/')}>Cooper&Hunter</a> і виконує професійний <a href={url('/installation/')}>монтаж</a> кондиціонерів та мульти-спліт систем {SITE.city.in} та області.</p>
+      <p>Ви отримуєте повний цикл: підбір, доставку зі складу, встановлення, гарантійне і післягарантійне <a href={url('/warranty/')}>обслуговування</a>. Гарантію на техніку і монтаж дає одна компанія.</p>
       <p>Інверторні моделі класу A++ і вище зменшують рахунки за електроенергію і гріють узимку. У каталозі настінні, касетні, канальні та підлогово-стельові кондиціонери, мульти-спліт системи, теплові насоси і осушувачі повітря.</p>
     </div>
   </section>

@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, url } from '../lib/site';
 ---
-<Base title="Кошик" description="Кошик фірмового магазину Cooper&Hunter у Львові." noindex>
+<Base title="Кошик" description={`Кошик магазину Cooper&Hunter ${SITE.city.in}.`} noindex>
   <div class="container-x">
     <Breadcrumbs items={[{ label: 'Кошик' }]} />
     <h1 class="pt-4 text-3xl font-bold sm:text-4xl">Кошик</h1>
@@ -49,7 +49,7 @@ import { SITE, url } from '../lib/site';
 
   <script>
     import { getCart, saveCart, fmt, itemPrice, type CartItem } from '../scripts/cart';
-    import { isBot, normalizePhone, send, setBusy } from '../scripts/forms';
+    import { isBot, normalizePhone, send, setBusy, FORM_TAG, CALL_PHONE } from '../scripts/forms';
     import { fetchLive } from '../scripts/live';
 
     const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -144,7 +144,7 @@ import { SITE, url } from '../lib/site';
           Products: items.map((i) => `${i.name} x${i.qty}`).join(', '),
           Products_price: items.map((i) => String(itemPrice(i) * i.qty)).join(', '),
           Products_code: items.map((i) => String(i.code)).join(', '),
-          message: `${notes ? notes + '\n' : ''}Разом: ${total} грн`,
+          message: `${FORM_TAG}\n${notes ? notes + '\n' : ''}Разом: ${total} грн`,
         });
         saveCart([]);
         $('[data-order-id]').textContent = `№${orderId}`;
@@ -152,7 +152,7 @@ import { SITE, url } from '../lib/site';
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch {
-        showErr('Не вдалося надіслати замовлення. Зателефонуйте нам, будь ласка: +38 (068) 310-15-65.');
+        showErr(`Не вдалося надіслати замовлення. Зателефонуйте нам, будь ласка: ${CALL_PHONE}.`);
       } finally { setBusy(btn, false); }
     });
   </script>

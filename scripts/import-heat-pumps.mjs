@@ -11,7 +11,7 @@ const SRC = 'https://cooperhunter-centre.com.ua';
 const LIST = `${SRC}/teplovi-nasosi`;
 const OUT = new URL('../src/data/heat-pumps.json', import.meta.url);
 const IMG_DIR = new URL('../public/img/hp/', import.meta.url);
-const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; cooperandhunter-lviv-import)' };
+const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; cooperandhunter-import)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 

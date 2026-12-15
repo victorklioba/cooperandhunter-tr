@@ -3,7 +3,7 @@ import Page from '../layouts/Page.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import { SITE, url } from '../lib/site';
 ---
-<Page title="Контакти фірмового магазину Cooper&Hunter у Львові" h1="Калнишевського, 16/1" eyebrow="Контакти · салон у Львові" crumb="Контакти" description="Фірмовий магазин Cooper&Hunter у Львові: вул. Калнишевського, 16/1, тел. (068) 310-15-65. Кондиціонери з офіційною гарантією." lead="Телефонуйте або приходьте в салон: покажемо зразки, порадимо модель і домовимось про замір." cta={false}>
+<Page title={`Контакти Cooper&Hunter ${SITE.city.in}`} h1={SITE.street} eyebrow={`Контакти · офіс ${SITE.city.in}`} crumb="Контакти" description={`Кондиціонери Cooper&Hunter з офіційною гарантією ${SITE.city.in}: ${SITE.address}, тел. ${SITE.phones.map((p) => p.label).join(", ")}.`} lead="Телефонуйте або приходьте в офіс: порадимо модель і домовимось про замір." cta={false}>
   <div class="grid grid-cols-1 gap-10 lg:grid-cols-[420px_1fr] lg:gap-14">
     <dl class="divide-y divide-line border-y border-ink">
       <div class="py-5">
@@ -20,7 +20,6 @@ import { SITE, url } from '../lib/site';
     </dl>
     <div class="space-y-6">
       <MapEmbed />
-      <img src={url('/img/site/showroom-lounge.webp')} alt="Салон Cooper&Hunter у Львові" loading="lazy" class="w-full" />
     </div>
   </div>
 </Page>

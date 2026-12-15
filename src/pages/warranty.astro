@@ -4,7 +4,7 @@ import MapEmbed from '../components/MapEmbed.astro';
 import { SITE, url } from '../lib/site';
 const services = ['Чистка внутрішнього і зовнішнього блоків', 'Прочистка дренажу', 'Заправка фреоном', 'Діагностика і ремонт', 'Чистка кондиціонерів інших брендів'];
 ---
-<Page title="Авторизований сервісний центр Cooper&Hunter у Львові" h1="Авторизований сервісний центр Cooper&Hunter" crumb="Гарантія і сервіс" eyebrow="Сервісний центр у Львові" description="Сервісне обслуговування кондиціонерів Cooper&Hunter у Львові: чистка, прочистка дренажу, заправка фреоном, гарантійний ремонт. Тел. (097) 310-15-65.">
+<Page title={`Сервіс кондиціонерів Cooper&Hunter ${SITE.city.in}`} h1="Авторизований сервісний центр Cooper&Hunter" crumb="Гарантія і сервіс" eyebrow={`Сервіс ${SITE.city.in}`} description={`Сервісне обслуговування кондиціонерів Cooper&Hunter ${SITE.city.in}: чистка, прочистка дренажу, заправка фреоном, гарантійний ремонт. Тел. ${SITE.service[0].label}.`}>
   <div class="grid grid-cols-1 border-y border-ink lg:grid-cols-[1.3fr_1fr]">
     <div class="py-8 lg:pr-12">
       <p class="eyebrow">Замовити сервіс</p>

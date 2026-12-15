@@ -2,11 +2,11 @@
 # Одноразове налаштування чистого VPS (Ubuntu 22.04/24.04, Debian 12) для сайту.
 # Запускати від root:
 #
-#   curl -fsSL https://raw.githubusercontent.com/victorklioba/cooperandhunter/main/deploy/setup-vps.sh \
-#     | sudo DOMAIN=cooperandhunter.lviv.ua EMAIL=you@example.com bash
+#   curl -fsSL https://raw.githubusercontent.com/victorklioba/cooperandhunter-tr/main/deploy/setup-vps.sh \
+#     | sudo DOMAIN=cooperandhunter.ternopil.ua EMAIL=you@example.com bash
 #
 # Змінні:
-#   DOMAIN       домен сайту (типово cooperandhunter.lviv.ua)
+#   DOMAIN       домен сайту (типово cooperandhunter.ternopil.ua)
 #   EMAIL        пошта для Let's Encrypt; без неї HTTPS треба буде ввімкнути вручну
 #   ENABLE_UFW=1 увімкнути фаєрвол (дозволить лише SSH 22, HTTP, HTTPS)
 #   FORCE=1      продовжити, навіть якщо в nginx вже є конфіг з цим доменом
@@ -15,14 +15,14 @@
 # Скрипт можна запускати повторно: він нічого не ламає, лише оновлює налаштування.
 set -euo pipefail
 
-DOMAIN="${DOMAIN:-cooperandhunter.lviv.ua}"
+DOMAIN="${DOMAIN:-cooperandhunter.ternopil.ua}"
 EMAIL="${EMAIL:-}"
-REPO_URL="${REPO_URL:-https://github.com/victorklioba/cooperandhunter.git}"
+REPO_URL="${REPO_URL:-https://github.com/victorklioba/cooperandhunter-tr.git}"
 BRANCH="${BRANCH:-main}"
-APP_USER=cooperandhunter
-APP_DIR=/opt/cooperandhunter
-WEB_ROOT=/var/www/cooperandhunter
-ENV_FILE=/etc/cooperandhunter.env
+APP_USER=cooperandhunter-tr
+APP_DIR=/opt/cooperandhunter-tr
+WEB_ROOT=/var/www/cooperandhunter-tr
+ENV_FILE=/etc/cooperandhunter-tr.env
 NODE_MIN=22.23.4
 
 # Домен проксується через Cloudflare? (відповідь з заголовком server: cloudflare)
@@ -38,7 +38,7 @@ command -v apt-get >/dev/null || die "потрібен Ubuntu або Debian (apt
 step "Перевірка nginx на конфлікти з $DOMAIN"
 if [[ -d /etc/nginx ]] && [[ "${FORCE:-0}" != 1 ]]; then
   if grep -rlsE "server_name[^;]*[[:space:]]${DOMAIN//./\\.}([[:space:]]|;)" /etc/nginx \
-       | grep -v 'cooperandhunter.conf$' >/dev/null; then
+       | grep -v 'cooperandhunter-tr.conf$' >/dev/null; then
     die "у /etc/nginx вже є сайт з доменом $DOMAIN (можливо, старий сайт). Перевір: grep -rn '$DOMAIN' /etc/nginx. Запусти з FORCE=1, якщо його можна замінити."
   fi
 fi
@@ -104,9 +104,9 @@ sudo -u "$APP_USER" env HOME="$APP_DIR" CONFIG="$ENV_FILE" bash "$SRC/deploy.sh"
 
 step "nginx"
 # Адресу бекенду (api.cooperandhunter.lviv.ua у CSP) не чіпаємо, міняємо лише домен сайту
-sed -e 's/api\.cooperandhunter\.lviv\.ua/@CH_API_HOST@/g' -e "s/cooperandhunter\.lviv\.ua/$DOMAIN/g" -e 's/@CH_API_HOST@/api.cooperandhunter.lviv.ua/g' \
-  "$SRC/nginx/cooperandhunter.conf" > /etc/nginx/sites-available/cooperandhunter.conf
-ln -sfn /etc/nginx/sites-available/cooperandhunter.conf /etc/nginx/sites-enabled/cooperandhunter.conf
+sed -e 's/api\.cooperandhunter\.lviv\.ua/@CH_API_HOST@/g' -e "s/cooperandhunter\.ternopil\.ua/$DOMAIN/g" -e 's/@CH_API_HOST@/api.cooperandhunter.lviv.ua/g' \
+  "$SRC/nginx/cooperandhunter-tr.conf" > /etc/nginx/sites-available/cooperandhunter-tr.conf
+ln -sfn /etc/nginx/sites-available/cooperandhunter-tr.conf /etc/nginx/sites-enabled/cooperandhunter-tr.conf
 # Стандартна сторінка "Welcome to nginx" не потрібна
 if [[ -L /etc/nginx/sites-enabled/default ]] && [[ "$(readlink -f /etc/nginx/sites-enabled/default)" == /etc/nginx/sites-available/default ]]; then
   rm /etc/nginx/sites-enabled/default
@@ -121,9 +121,9 @@ systemctl enable --now nginx
 systemctl reload nginx
 
 step "Таймери оновлення"
-install -m 644 "$SRC"/systemd/cooperandhunter-*.service "$SRC"/systemd/cooperandhunter-*.timer /etc/systemd/system/
+install -m 644 "$SRC"/systemd/cooperandhunter-tr-*.service "$SRC"/systemd/cooperandhunter-tr-*.timer /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now cooperandhunter-build.timer cooperandhunter-pull.timer
+systemctl enable --now cooperandhunter-tr-build.timer cooperandhunter-tr-pull.timer
 
 if [[ "${ENABLE_UFW:-0}" == 1 ]]; then
   step "Фаєрвол ufw"
@@ -170,5 +170,5 @@ fi
 
 step "Готово"
 echo "Сайт: http://$DOMAIN"
-echo "Статус оновлень: systemctl list-timers 'cooperandhunter-*'"
-echo "Логи збірки:     journalctl -u cooperandhunter-build -u cooperandhunter-pull -n 100"
+echo "Статус оновлень: systemctl list-timers 'cooperandhunter-tr-*'"
+echo "Логи збірки:     journalctl -u cooperandhunter-tr-build -u cooperandhunter-tr-pull -n 100"

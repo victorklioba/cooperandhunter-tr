@@ -1,34 +1,36 @@
-import { RATE } from '../data/config.mjs';
+import { RATE, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../data/config.mjs';
+
+const MAP_QUERY = encodeURIComponent(`${CITY.street}, ${CITY.name}`);
 
 export const SITE = {
-  name: 'Cooper&Hunter Львів',
+  name: SITE_NAME,
   brand: 'Cooper&Hunter',
   company: 'Еко-СТ',
-  tagline: 'Фірмовий магазин кондиціонерів Cooper&Hunter у Львові',
-  address: 'м. Львів, вул. Калнишевського, 16/1',
-  geo: { lat: 49.8503333, lng: 23.9671195 },
-  mapEmbed:
-    'https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d2572.580822175923!2d23.9671195!3d49.8503333!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDnCsDUxJzAxLjIiTiAyM8KwNTgnMTAuOSJF!5e0!3m2!1suk!2sua!4v1737386647981!5m2!1suk!2sua',
-  mapLink: 'https://www.google.com/maps/search/?api=1&query=49.8503333,23.9671195',
-  phones: [
-    { label: '+38 (068) 310-15-65', tel: '+380683101565', note: 'Продаж і консультації' },
-    { label: '+38 (032) 245-58-83', tel: '+380322455883', note: 'Офіс' },
-  ],
+  city: CITY,
+  tagline: `Кондиціонери Cooper&Hunter з офіційною гарантією ${CITY.in}`,
+  address: ADDRESS,
+  street: CITY.street,
+  // Карта за адресою (без ключа API); точні координати додамо в schema.org, коли будуть
+  mapEmbed: `https://www.google.com/maps?q=${MAP_QUERY}&hl=uk&z=16&output=embed`,
+  mapLink: `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`,
+  phones: PHONES,
   service: [
     { label: '(097) 310-15-65', tel: '+380973101565', note: 'Замовлення сервісу: чистка, дренаж, заправка фреоном' },
     { label: '(096) 310-15-65', tel: '+380963101565', note: 'Гарантія, ремонт і запчастини' },
   ],
-  hours: 'пн-пт 9:00-17:00, сб-нд вихідний',
+  hours: HOURS,
+  openingHours: 'Mo-Fr 09:00-17:00',
   facebook: 'https://www.facebook.com/ecost.lv',
   globalNews: 'https://cooperandhunter.com/en/news/',
   api: 'https://api.cooperandhunter.lviv.ua/api/v1',
   rate: RATE,
-  gaId: 'G-PV1BBVV1MN',
+  // Google Analytics: окремий потік для Тернополя. Порожньо = аналітика вимкнена.
+  gaId: '',
 };
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Шлях з урахуванням base (GitHub Pages під /cooperandhunter/). */
+/** Шлях з урахуванням base (GitHub Pages під /cooperandhunter-tr/). */
 export function url(path = '/'): string {
   if (/^(https?:|mailto:|tel:|#)/.test(path)) return path;
   const p = path.startsWith('/') ? path : `/${path}`;

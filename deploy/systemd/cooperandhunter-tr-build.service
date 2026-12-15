@@ -5,10 +5,10 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-User=cooperandhunter
-Group=cooperandhunter
-EnvironmentFile=-/etc/cooperandhunter.env
-Environment=HOME=/opt/cooperandhunter
-ExecStart=/opt/cooperandhunter/src/deploy/deploy.sh
+User=cooperandhunter-tr
+Group=cooperandhunter-tr
+EnvironmentFile=-/etc/cooperandhunter-tr.env
+Environment=HOME=/opt/cooperandhunter-tr
+ExecStart=/opt/cooperandhunter-tr/src/deploy/deploy.sh
 Nice=10
 TimeoutStartSec=20min

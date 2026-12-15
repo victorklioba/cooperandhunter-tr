@@ -1,7 +1,14 @@
 // Відправка форм на поточний бекенд (multipart/form-data, як у попередньому фронтенді).
 // Захист від спаму: приховане поле-пастка і мінімальний час заповнення.
 
+import { CITY, PHONES } from '../data/config.mjs';
+
 const started = Date.now();
+
+/** Бекенд і пошта спільні зі Львовом: позначка, з якого сайту прийшла заявка. */
+export const FORM_TAG = `[Сайт: ${CITY.name}]`;
+/** Телефон для повідомлень про помилку відправки. */
+export const CALL_PHONE = PHONES[0].label;
 
 export function isBot(form: HTMLFormElement): boolean {
   const trap = form.querySelector<HTMLInputElement>('input[name="website"]');

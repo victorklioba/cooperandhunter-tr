@@ -12,8 +12,8 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 }
-const { title, description = SITE.tagline + '. Офіційна гарантія, професійний монтаж і сервіс у Львівській та Тернопільській областях.', image = '/img/site/showroom-wall.webp', jsonLd, noindex = false, ogType = 'website' } = Astro.props;
-const fullTitle = title.includes('Cooper&Hunter') ? title : `${title} | Cooper&Hunter Львів`;
+const { title, description = SITE.tagline + `. Професійний монтаж і сервіс ${SITE.city.in} та області.`, image = '/img/site/showroom-wall.webp', jsonLd, noindex = false, ogType = 'website' } = Astro.props;
+const fullTitle = title.includes('Cooper&Hunter') ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Прев'ю для соцмереж: JPG 1200x630 генерує scripts/og-images.mjs з цього ж зображення
 const ogKey = image.replace(/^\/img\//, '').replace(/\.\w+$/, '').replace(/\//g, '__');
@@ -30,14 +30,14 @@ const nav = [
 const org = {
   '@context': 'https://schema.org',
   '@type': 'HVACBusiness',
-  name: 'Cooper&Hunter Львів (Еко-СТ)',
+  name: `${SITE.name} (Еко-СТ)`,
   url: new URL(url('/'), Astro.site).href,
   image: new URL(url('/img/site/ch-logo.png'), Astro.site).href,
   telephone: SITE.phones[0].tel,
-  address: { '@type': 'PostalAddress', streetAddress: 'вул. Калнишевського, 16/1', addressLocality: 'Львів', addressCountry: 'UA' },
-  geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
-  openingHours: 'Mo-Fr 09:00-17:00',
-  areaServed: ['Львівська область', 'Тернопільська область'],
+  address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city.name, addressRegion: SITE.city.region, addressCountry: 'UA' },
+  hasMap: SITE.mapLink,
+  openingHours: SITE.openingHours,
+  areaServed: [SITE.city.region],
   sameAs: [SITE.facebook],
 };
 const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
@@ -57,7 +57,7 @@ const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
     <link rel="manifest" href={url('/manifest.webmanifest')} />
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="uk_UA" />
-    <meta property="og:site_name" content="Cooper&Hunter Львів" />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -69,13 +69,15 @@ const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     {ld.map((o) => <script type="application/ld+json" set:html={jsonLdSafe(o)} />)}
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>
-    <script is:inline define:vars={{ gaId: SITE.gaId }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', gaId);
-    </script>
+    {SITE.gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>}
+    {SITE.gaId && (
+      <script is:inline define:vars={{ gaId: SITE.gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', gaId);
+      </script>
+    )}
     <script is:inline define:vars={{ base: import.meta.env.BASE_URL, api: SITE.api, rate: SITE.rate }}>
       window.CH = { base: base.replace(/\/$/, ''), api, rate };
     </script>
@@ -102,9 +104,9 @@ const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
         <button type="button" class="-ml-2 p-2 text-ink lg:hidden" data-menu-open aria-label="Відкрити меню" aria-controls="mobile-menu" aria-expanded="false">
           <Icon name="menu" class="h-6 w-6" />
         </button>
-        <a href={url('/')} class="flex shrink-0 items-center gap-3" aria-label="Cooper&Hunter Львів, на головну">
+        <a href={url('/')} class="flex shrink-0 items-center gap-3" aria-label={`${SITE.name}, на головну`}>
           <img src={url('/img/site/ch-logo.png')} alt="Cooper&Hunter" width="217" height="97" class="h-9 w-auto lg:h-11" />
-          <span class="hidden text-[12px] leading-tight text-mute xl:block">Фірмовий магазин<br /><b class="font-semibold text-ink">у Львові</b></span>
+          <span class="hidden text-[12px] leading-tight text-mute xl:block">Фірмовий магазин<br /><b class="font-semibold text-ink">{SITE.city.in}</b></span>
         </a>
         <a href={url('/catalog/')} class="btn-primary hidden !min-h-11 lg:inline-flex"><Icon name="grid" class="h-5 w-5" />Каталог</a>
         <form data-search role="search" class="relative hidden flex-1 lg:block">
@@ -170,7 +172,7 @@ const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
         {[
           { i: 'shield', t: 'Офіційна гарантія', d: '2 роки, до 5 із сервісом' },
           { i: 'wrench', t: 'Власний монтаж', d: 'від 8 500 грн, штатні майстри' },
-          { i: 'truck', t: 'Склад у Львові', d: 'доставка по Львову та області' },
+          { i: 'truck', t: 'Доставка', d: SITE.city.around },
           { i: 'snow', t: 'Сервісний центр', d: 'чистка, ремонт, заправка' },
         ].map((b) => (
           <div class="flex items-start gap-3">
@@ -185,7 +187,7 @@ const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
       <div class="container-x grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <img src={url('/img/site/ch-logo.png')} alt="Cooper&Hunter" width="217" height="97" class="h-12 w-auto rounded-md bg-white p-1.5" loading="lazy" />
-          <p class="mt-4 text-[14px] leading-relaxed">Еко-СТ, офіційний дистриб'ютор Cooper&Hunter. Продаж, монтаж і сервіс кліматичної техніки у Львівській та Тернопільській областях.</p>
+          <p class="mt-4 text-[14px] leading-relaxed">Еко-СТ, офіційний дистриб'ютор Cooper&Hunter. Продаж, монтаж і сервіс кліматичної техніки {SITE.city.in} та області.</p>
           <a href={SITE.facebook} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 rounded-[10px] bg-white/10 px-3 py-2 text-sm text-white hover:bg-white/20"><Icon name="facebook" class="h-4 w-4" />Facebook</a>
         </div>
         <div>
@@ -210,7 +212,7 @@ const ld = [org, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
       </div>
       <div class="border-t border-white/10">
         <div class="container-x flex flex-col gap-2 py-5 text-[12px] text-[#93a1bd] sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} Cooper&Hunter Львів, Еко-СТ</span>
+          <span>© {new Date().getFullYear()} {SITE.name}, Еко-СТ</span>
           <span>Ціни в гривнях, наявність оновлюється щодня</span>
         </div>
       </div>

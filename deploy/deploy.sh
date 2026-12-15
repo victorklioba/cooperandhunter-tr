@@ -4,24 +4,24 @@
 #   deploy.sh               повна збірка: свіжий каталог з API + публікація
 #   deploy.sh --if-changed  збирає, тільки якщо в гілці з'явився новий коміт
 #
-# Налаштування читаються з /etc/cooperandhunter.env (див. cooperandhunter.env.example).
+# Налаштування читаються з /etc/cooperandhunter-tr.env (див. cooperandhunter-tr.env.example).
 # Якщо збірка падає, на сайті лишається попередня версія.
 set -euo pipefail
 
 main() {
-  local config="${CONFIG:-/etc/cooperandhunter.env}"
+  local config="${CONFIG:-/etc/cooperandhunter-tr.env}"
   # shellcheck disable=SC1090
   if [[ -f "$config" ]]; then source "$config"; fi
 
-  local repo_url="${REPO_URL:-https://github.com/victorklioba/cooperandhunter.git}"
+  local repo_url="${REPO_URL:-https://github.com/victorklioba/cooperandhunter-tr.git}"
   local branch="${BRANCH:-main}"
-  local app_dir="${APP_DIR:-/opt/cooperandhunter}"
-  local web_root="${WEB_ROOT:-/var/www/cooperandhunter}"
+  local app_dir="${APP_DIR:-/opt/cooperandhunter-tr}"
+  local web_root="${WEB_ROOT:-/var/www/cooperandhunter-tr}"
   local keep="${KEEP_RELEASES:-5}"
   local mode="${1:-full}"
   local src="$app_dir/src"
 
-  export SITE_URL="${SITE_URL:-https://cooperandhunter.lviv.ua}"
+  export SITE_URL="${SITE_URL:-https://cooperandhunter.ternopil.ua}"
   export BASE_PATH="${BASE_PATH:-/}"
   # source не експортує змінні, а fetch-catalog.mjs читає CH_API з оточення
   # Останній вдалий знімок каталогу: запасний варіант, якщо API впаде під час збірки

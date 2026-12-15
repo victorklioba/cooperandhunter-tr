@@ -6,10 +6,10 @@
 #   rollback.sh --list             показати версії
 set -euo pipefail
 
-config="${CONFIG:-/etc/cooperandhunter.env}"
+config="${CONFIG:-/etc/cooperandhunter-tr.env}"
 # shellcheck disable=SC1090
 if [[ -f "$config" ]]; then source "$config"; fi
-web_root="${WEB_ROOT:-/var/www/cooperandhunter}"
+web_root="${WEB_ROOT:-/var/www/cooperandhunter-tr}"
 releases="$web_root/releases"
 current="$(basename "$(readlink -f "$web_root/current")")"
 
@@ -40,4 +40,4 @@ mv -Tf "$web_root/current.tmp" "$web_root/current"
 echo "$target" > "$web_root/HOLD"
 echo "Сайт повернуто на $target (було $current)"
 echo "Автоматичні збірки на паузі (ціни й наявність не оновлюються)."
-echo "Коли main виправлено: rm $web_root/HOLD && sudo systemctl start cooperandhunter-build"
+echo "Коли main виправлено: rm $web_root/HOLD && sudo systemctl start cooperandhunter-tr-build"

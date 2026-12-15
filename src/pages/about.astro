@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { url } from '../lib/site';
+import { SITE, url } from '../lib/site';
 const facts = [
   { n: '1916', t: 'рік заснування Cooper&Hunter International Corporation (США)' },
   { n: '2002', t: 'кондиціонери Cooper&Hunter постачаються в Україну' },
@@ -8,7 +8,7 @@ const facts = [
   { n: '2 / 1000', t: 'гарантійні випадки на 1000 проданих моделей' },
 ];
 ---
-<Page title="Про компанію Cooper&Hunter: історія та якість бренду" h1="Про компанію Cooper&Hunter" crumb="Про бренд" description="Історія кондиціонерів Cooper&Hunter, виробництво, контроль якості та сертифікати. Офіційний дистриб'ютор у Львові: Еко-СТ." eyebrow="Про бренд" lead="Американський бренд кліматичної техніки з історією понад 100 років і репутацією «кондиціонера, який не ламається».">
+<Page title="Про компанію Cooper&Hunter: історія та якість бренду" h1="Про компанію Cooper&Hunter" crumb="Про бренд" description={`Історія кондиціонерів Cooper&Hunter, виробництво, контроль якості та сертифікати. Офіційний дистриб'ютор ${SITE.city.in}: Еко-СТ.`} eyebrow="Про бренд" lead="Американський бренд кліматичної техніки з історією понад 100 років і репутацією «кондиціонера, який не ламається».">
   <dl class="grid grid-cols-2 border-y border-ink lg:grid-cols-4">
     {facts.map((f, i) => <div class:list={['py-6 pr-4', i % 2 === 1 && 'border-l border-line pl-4', i >= 2 && 'border-t border-line lg:border-t-0', i === 2 && 'lg:border-l lg:pl-4']}><dt class="mono text-3xl font-medium sm:text-4xl">{f.n}</dt><dd class="mt-2 text-sm text-ink-2">{f.t}</dd></div>)}
   </dl>
@@ -32,10 +32,10 @@ const facts = [
       <p>В Україні бренд C&H займає лідерські позиції завдяки якості та розумній ціні. Обладнання Cooper&Hunter лідирує в категорії «надійність»: два гарантійні випадки на 1000 проданих моделей.</p>
     </article>
     <aside class="space-y-4 lg:sticky lg:top-28 lg:self-start">
-      <img src={url('/img/site/showroom-wall.webp')} alt="Стенд кондиціонерів у салоні Cooper&Hunter, Львів" loading="lazy" class="w-full rounded-[4px]" />
+      <img src={url('/img/site/showroom-wall.webp')} alt="Стенд кондиціонерів Cooper&Hunter" loading="lazy" class="w-full rounded-[4px]" />
       <div class="border-t border-ink pt-5">
         <p class="font-semibold text-ink">Еко-СТ: офіційний дистриб'ютор</p>
-        <p class="mt-1 text-sm text-ink-2">Продаємо, встановлюємо та обслуговуємо техніку Cooper&Hunter у Львівській і Тернопільській областях.</p>
+        <p class="mt-1 text-sm text-ink-2">Продаємо, встановлюємо та обслуговуємо техніку Cooper&Hunter {SITE.city.in} та області.</p>
         <a href={url('/catalog/')} class="btn-primary mt-4 w-full">До каталогу</a>
       </div>
     </aside>

@@ -3,7 +3,7 @@ import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../lib/site';
 ---
-<Page title="Зворотний зв'язок: Cooper&Hunter Львів" h1="Зв'язатися з нами" crumb="Зворотний зв'язок" description="Залиште питання щодо кондиціонерів, монтажу чи сервісу Cooper&Hunter у Львові, і ми передзвонимо." lead="Залиште повідомлення, і менеджер зв'яжеться з вами найближчим часом." cta={false}>
+<Page title={`Зворотний зв'язок: ${SITE.name}`} h1="Зв'язатися з нами" crumb="Зворотний зв'язок" description={`Залиште питання щодо кондиціонерів, монтажу чи сервісу Cooper&Hunter ${SITE.city.in}, і ми передзвонимо.`} lead="Залиште повідомлення, і менеджер зв'яжеться з вами найближчим часом." cta={false}>
   <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
     <form class="card space-y-4 p-5 sm:p-8" data-backcall novalidate>
       <div class="grid gap-4 sm:grid-cols-2">
@@ -31,7 +31,7 @@ import { SITE } from '../lib/site';
     </aside>
   </div>
   <script>
-    import { isBot, normalizePhone, send, setBusy } from '../scripts/forms';
+    import { isBot, normalizePhone, send, setBusy, FORM_TAG, CALL_PHONE } from '../scripts/forms';
     const form = document.querySelector<HTMLFormElement>('[data-backcall]')!;
     const err = form.querySelector<HTMLElement>('[data-error]')!;
     const showErr = (m: string) => { err.textContent = m; err.classList.remove('hidden'); };
@@ -49,11 +49,11 @@ import { SITE } from '../lib/site';
       const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
       setBusy(btn, true);
       try {
-        await send('BackcallMail', { username: name, phone, email: email || '-', message });
+        await send('BackcallMail', { username: name, phone, email: email || '-', message: `${FORM_TAG}\n${message}` });
         form.classList.add('hidden');
         document.querySelector('[data-success]')?.classList.remove('hidden');
       } catch {
-        showErr('Не вдалося надіслати. Зателефонуйте нам, будь ласка: +38 (068) 310-15-65.');
+        showErr(`Не вдалося надіслати. Зателефонуйте нам, будь ласка: ${CALL_PHONE}.`);
       } finally { setBusy(btn, false); }
     });
   </script>

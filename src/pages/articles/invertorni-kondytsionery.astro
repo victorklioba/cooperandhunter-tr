@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ContactCta from '../../components/ContactCta.astro';
-import { url } from '../../lib/site';
+import { SITE, url } from '../../lib/site';
 const reasons = [
   'Точна підтримка заданої температури.',
   'Швидший обігрів і охолодження порівняно з неінверторними моделями.',
@@ -27,8 +27,8 @@ const ld = {
   datePublished: '2025-01-20',
   dateModified: '2026-12-15',
   mainEntityOfPage: pageUrl,
-  author: { '@type': 'Organization', name: 'Cooper&Hunter Львів (Еко-СТ)', url: new URL(url('/'), Astro.site).href },
-  publisher: { '@type': 'Organization', name: 'Cooper&Hunter Львів (Еко-СТ)', logo: { '@type': 'ImageObject', url: new URL(url('/img/site/ch-logo.png'), Astro.site).href } },
+  author: { '@type': 'Organization', name: `${SITE.name} (Еко-СТ)`, url: new URL(url('/'), Astro.site).href },
+  publisher: { '@type': 'Organization', name: `${SITE.name} (Еко-СТ)`, logo: { '@type': 'ImageObject', url: new URL(url('/img/site/ch-logo.png'), Astro.site).href } },
 };
 ---
 <Base title={title} description="Інверторні кондиціонери Cooper&Hunter: економія 30-40%, обігрів до -30 °C, Wi-Fi. Які серії обрати і як підібрати потужність." image="/img/site/interior.webp" ogType="article" jsonLd={ld}>
@@ -61,7 +61,7 @@ const ld = {
       </ul>
       <p>Орієнтовно: модель 07-09 для приміщення до 20-25 м², 12 до 35 м², 18 до 50 м², 24 до 70 м².</p>
       <h2>Чому купувати в нас</h2>
-      <p>Ми продаємо та встановлюємо техніку Cooper&Hunter, а наявність на складах у Львові та Тернополі видно прямо на сайті. Ціна інверторного кондиціонера швидко окупається: різниця повертається економією на електроенергії ще до кінця гарантійного терміну.</p>
+      <p>Ми продаємо та встановлюємо техніку Cooper&Hunter, а наявність на складі видно прямо на сайті. Ціна інверторного кондиціонера швидко окупається: різниця повертається економією на електроенергії ще до кінця гарантійного терміну.</p>
       <p><strong>Головне:</strong> купувати техніку в перевіреному місці і одразу з установкою, тоді гарантію на монтаж і техніку надає одна компанія. Після покупки ви можете замовити в нас <a href={url('/installation/')}>монтаж</a> і пусконалагодження будь-якої складності.</p>
     </article>
     <div class="mx-auto mt-12 max-w-5xl"><ContactCta title="Підберемо інверторний кондиціонер" /></div>

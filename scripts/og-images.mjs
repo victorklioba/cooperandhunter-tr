@@ -3,6 +3,7 @@
 import { readdir, readFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { CITY } from '../src/data/config.mjs';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const pub = new URL('../public/', import.meta.url).pathname;
@@ -28,7 +29,7 @@ for (const f of await htmlFiles(dist)) {
   if (!m) continue;
   keys.add(m[1]);
   if (f.includes('/product/') && !info.has(m[1])) {
-    const title = unesc(html.match(/property="og:title" content="([^"]*)"/)?.[1] || '').replace(/ купити у Львові$/, '');
+    const title = unesc(html.match(/property="og:title" content="([^"]*)"/)?.[1] || '').replace(` купити ${CITY.in}`, '');
     const price = html.match(/ціна ([\d\s ]+грн)/)?.[1]?.replace(/\s+/g, ' ');
     info.set(m[1], { title, price });
   }
@@ -48,7 +49,7 @@ function textSvg({ title, price }) {
   const fs = 40, lh = 50, top = 200;
   const t = lines.map((l, i) => `<text x="0" y="${top + i * lh}" font-size="${fs}" font-weight="700" fill="#161b26">${esc(l)}</text>`).join('');
   const p = price ? `<text x="0" y="${top + lines.length * lh + 50}" font-size="52" font-weight="800" fill="#e3262d">${esc(price)}</text>` : '';
-  return Buffer.from(`<svg width="520" height="560" xmlns="http://www.w3.org/2000/svg" font-family="Onest, DejaVu Sans, Arial, sans-serif">${t}${p}<text x="0" y="${top + lines.length * lh + 110}" font-size="26" fill="#4a5163">Монтаж і сервіс у Львові</text></svg>`);
+  return Buffer.from(`<svg width="520" height="560" xmlns="http://www.w3.org/2000/svg" font-family="Onest, DejaVu Sans, Arial, sans-serif">${t}${p}<text x="0" y="${top + lines.length * lh + 110}" font-size="26" fill="#4a5163">Монтаж і сервіс ${CITY.in}</text></svg>`);
 }
 
 const logo = await sharp(join(pub, 'img/site/ch-logo.png')).resize({ height: 64 }).png().toBuffer();

@@ -1,0 +1,10 @@
+[Unit]
+Description=Щоденне оновлення цін і наявності (05:20 UTC, на 20 хв пізніше за львівський сайт, щоб збірки на одному VPS не збігались)
+
+[Timer]
+OnCalendar=*-*-* 05:20:00 UTC
+Persistent=true
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

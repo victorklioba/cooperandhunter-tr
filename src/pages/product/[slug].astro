@@ -33,7 +33,7 @@ const keySpecs = p.local ? ([
   (() => { const s = p.specs.find((x) => /Мінімальний шум|шуму внутрішнього/i.test(x.label)); const v = s?.value.match(/\d+/)?.[0]; return v ? { short: 'Шум від, дБ', value: v } : null; })(),
   (() => { const s = p.specs.find((x) => /Тип фреону/i.test(x.label)); return s ? { short: 'Фреон', value: s.value } : null; })(),
 ].filter(Boolean) as { short: string; value: string }[];
-const descr = `${p.local ? p.name : `${p.name} Cooper&Hunter`}: ${p.price > 0 ? `ціна ${priceLabel(p.price)}` : 'ціну уточнюйте за телефоном'}, ${p.inStock ? 'в наявності' : 'під замовлення'}. ${p.area ? `Для приміщення до ${p.area} м². ` : ''}Офіційна гарантія, монтаж і сервіс у Львові.`;
+const descr = `${p.local ? p.name : `${p.name} Cooper&Hunter`}: ${p.price > 0 ? `ціна ${priceLabel(p.price)}` : 'ціну уточнюйте за телефоном'}, ${p.inStock ? 'в наявності' : 'під замовлення'}. ${p.area ? `Для приміщення до ${p.area} м². ` : ''}Офіційна гарантія, монтаж і сервіс ${SITE.city.in}.`;
 const ld = {
   '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.model ?? String(p.code),
   brand: { '@type': 'Brand', name: 'Cooper&Hunter' },
@@ -48,7 +48,7 @@ const ld = {
   },
 };
 ---
-<Base title={`${p.displayName} купити у Львові`} description={descr} image={p.image} jsonLd={ld}>
+<Base title={`${p.displayName} купити ${SITE.city.in}`} description={descr} image={p.image} jsonLd={ld}>
   <div class="container-x">
     <Breadcrumbs items={crumbs} />
     <h1 class="text-[1.45rem] leading-snug font-bold [overflow-wrap:anywhere] sm:text-[2rem]">{p.displayName}</h1>
@@ -66,7 +66,7 @@ const ld = {
       </div>
       <div class="min-w-0 space-y-5">
         <div class="rounded-[20px] border border-line p-5 sm:p-6">
-          <p class="text-[14px]"><span data-live-stock data-state={p.inStock ? 'in' : 'out'} class="font-semibold data-[state=in]:text-ok data-[state=out]:text-warn">{p.inStock ? (p.local ? '✓ В наявності' : '✓ В наявності на складі у Львові') : 'Під замовлення'}</span></p>
+          <p class="text-[14px]"><span data-live-stock data-state={p.inStock ? 'in' : 'out'} class="font-semibold data-[state=in]:text-ok data-[state=out]:text-warn">{p.inStock ? (p.local ? '✓ В наявності' : '✓ В наявності на складі') : 'Під замовлення'}</span></p>
           <p class="mt-2 text-[2.2rem] leading-none font-bold" data-live-price>{priceLabel(p.price)}</p>
           <div class="mt-5 grid grid-cols-1 gap-2.5">
             {hasPrice && <button type="button" class="btn-accent w-full !min-h-13 text-base" data-add-to-cart data-code={p.code} data-name={p.name} data-price={p.priceUsd} data-uah={p.local ? p.price : undefined} data-image={p.image} data-url={`/product/${p.slug}/`}><Icon name="cart" class="h-5 w-5" /><span data-label>Купити</span></button>}
@@ -79,8 +79,8 @@ const ld = {
           {p.local
             ? <li class="flex gap-2.5"><Icon name="wrench" class="h-5 w-5 shrink-0 text-cold" /><span><b class="font-semibold">Підбір і монтаж</b><br /><span class="text-mute">розрахунок під ваш будинок</span></span></li>
             : <li class="flex gap-2.5"><Icon name="wrench" class="h-5 w-5 shrink-0 text-cold" /><span><b class="font-semibold">Монтаж від 8 500 грн</b><br /><a href={url('/installation/')} class="text-cold hover:underline">що входить</a></span></li>}
-          <li class="flex gap-2.5"><Icon name="truck" class="h-5 w-5 shrink-0 text-cold" /><span><b class="font-semibold">Доставка</b><br /><span class="text-mute">по Львову та області</span></span></li>
-          <li class="flex gap-2.5"><Icon name="pin" class="h-5 w-5 shrink-0 text-cold" /><span><b class="font-semibold">Самовивіз</b><br /><span class="text-mute">вул. Калнишевського, 16/1</span></span></li>
+          <li class="flex gap-2.5"><Icon name="truck" class="h-5 w-5 shrink-0 text-cold" /><span><b class="font-semibold">Доставка</b><br /><span class="text-mute">{SITE.city.around}</span></span></li>
+          <li class="flex gap-2.5"><Icon name="pin" class="h-5 w-5 shrink-0 text-cold" /><span><b class="font-semibold">Офіс</b><br /><span class="text-mute">{SITE.address}</span></span></li>
         </ul>
         {keySpecs.length > 0 && (
           <div>

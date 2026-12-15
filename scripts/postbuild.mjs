@@ -2,7 +2,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { categories, slugify } from '../src/data/categories.mjs';
-import { RATE } from '../src/data/config.mjs';
+import { RATE, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../src/data/config.mjs';
 
 const site = (process.env.SITE_URL || 'https://victorklioba.github.io').replace(/\/$/, '');
 const base = (process.env.BASE_PATH || '/cooperandhunter').replace(/\/$/, '');
@@ -73,7 +73,7 @@ for (const [from, to] of redirects) {
 
 await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${base}/cart/\n\nSitemap: ${site}${base}/sitemap-index.xml\n`);
 await writeFile(join(dist, 'manifest.webmanifest'), JSON.stringify({
-  name: 'Cooper&Hunter Львів', short_name: 'C&H Львів', lang: 'uk', start_url: `${base}/`, scope: `${base}/`,
+  name: SITE_NAME, short_name: CITY.short, lang: 'uk', start_url: `${base}/`, scope: `${base}/`,
   display: 'standalone', background_color: '#ffffff', theme_color: '#1d4f9c',
   icons: [{ src: `${base}/apple-touch-icon.png`, sizes: '180x180', type: 'image/png' }],
 }, null, 1));
@@ -82,12 +82,12 @@ await writeFile(join(dist, 'manifest.webmanifest'), JSON.stringify({
 const { faq } = await import('../src/data/faq.mjs');
 const abs = (p) => `${site}${base}${p}`;
 const lines = [
-  '# Cooper&Hunter Львів (Еко-СТ)',
+  `# ${SITE_NAME} (Еко-СТ)`,
   '',
-  '> Фірмовий магазин кондиціонерів Cooper&Hunter у Львові: продаж, монтаж і сервіс кліматичної техніки у Львівській та Тернопільській областях. Еко-СТ є офіційним дистриб\'ютором Cooper&Hunter. Ціни в гривнях, наявність оновлюється щодня зі складу у Львові.',
+  `> Кондиціонери Cooper&Hunter з офіційною гарантією ${CITY.in}: продаж, монтаж і сервіс кліматичної техніки ${CITY.regionIn}. Еко-СТ є офіційним дистриб'ютором Cooper&Hunter. Ціни в гривнях, наявність оновлюється щодня.`,
   '',
-  '- Адреса салону: м. Львів, вул. Калнишевського, 16/1 (пн-пт 9:00-17:00)',
-  '- Телефон продажу: +38 (068) 310-15-65; сервіс: (097) 310-15-65',
+  `- Адреса офісу: ${ADDRESS} (${HOURS})`,
+  `- Телефони продажу: ${PHONES.map((p) => p.label).join(', ')}; сервіс: (097) 310-15-65`,
   '- Стандартний монтаж настінного кондиціонера 09-12: 8 500 грн',
   '- Гарантія: 2 роки, до 5 років при щорічному сервісі в нашій компанії',
   '',
