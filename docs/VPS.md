@@ -183,7 +183,7 @@ sudo certbot --nginx -d cooperandhunter.ternopil.ua -d www.cooperandhunter.terno
 | Що сталося | Що зробити |
 |---|---|
 | Зміни в коді змерджено в `main` | нічого, сайт оновиться сам за ~10 хв; щоб одразу: [6.2](#62-оновити-зараз) |
-| Треба оновити ціни й наявність | змінити `src/data/catalog.json` або `heat-pumps.json` і закомітити в `main` |
+| Треба оновити ціни й наявність | адмінка https://cooperandhunter.lviv.ua/admin/ ([ADMIN.md](ADMIN.md)), або змінити `src/data/catalog.json` / `heat-pumps.json` і закомітити в `main` |
 | Змінилися файли в `deploy/` (nginx, systemd, скрипти) | [6.4](#64-оновити-налаштування-сервера) |
 | Змінив `/etc/cooperandhunter-tr.env` | [6.2](#62-оновити-зараз) |
 | Робив відкат, а тепер `main` виправлено | [6.5](#65-зняти-паузу-після-відкату) |
@@ -196,7 +196,7 @@ sudo certbot --nginx -d cooperandhunter.ternopil.ua -d www.cooperandhunter.terno
 | Щодня о 05:20 UTC (07:20 за Києвом взимку) | повна збірка (страховка, якщо пропущено коміт) | `cooperandhunter-tr-build.timer` |
 | Новий коміт у `main` | збірка протягом ~10 хвилин | `cooperandhunter-tr-pull.timer` перевіряє GitHub кожні 10 хв |
 
-Ціни й наявність беруться лише зі знімка `src/data/catalog.json` (кондиціонери, USD за курсом `RATE`) і `src/data/heat-pumps.json` (теплові насоси, грн). Щоб змінити ціну, зміни файл і зроби коміт у `main`.
+Ціни й наявність беруться з `src/data/catalog.json` (кондиціонери, USD за курсом із `src/data/settings.json` або фіксовані грн) і `src/data/heat-pumps.json` (теплові насоси, грн). Змінювати їх найпростіше в адмінці ([ADMIN.md](ADMIN.md)): вона комітить у `main` і одразу запускає збірку.
 
 ### 6.2. Оновити зараз
 

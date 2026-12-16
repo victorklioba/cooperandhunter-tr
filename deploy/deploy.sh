@@ -30,7 +30,10 @@ main() {
 
   # Не запускати дві збірки одночасно (таймери можуть збігтися)
   exec 9>"$app_dir/.deploy.lock"
-  if ! flock -n 9; then
+  # DEPLOY_WAIT=1 (збірка після збереження в адмінці): дочекатися поточної збірки, а не пропускати
+  local lock_opt=(-n)
+  if [[ "${DEPLOY_WAIT:-0}" == 1 ]]; then lock_opt=(-w 1500); fi
+  if ! flock "${lock_opt[@]}" 9; then
     echo "Інша збірка вже йде, пропускаю."
     return 0
   fi
