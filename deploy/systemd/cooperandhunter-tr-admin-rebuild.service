@@ -1,0 +1,17 @@
+[Unit]
+Description=Cooper&Hunter Ternopil: збірка після збереження в адмінці
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=cooperandhunter-tr
+Group=cooperandhunter-tr
+EnvironmentFile=-/etc/cooperandhunter-tr.env
+Environment=HOME=/opt/cooperandhunter-tr
+Environment=DEPLOY_WAIT=1
+# "+" : від root, бо файл сигналу належить сервісу адмінки
+ExecStartPre=+/bin/rm -f /var/lib/cooperandhunter-admin/rebuild/cooperandhunter-tr
+ExecStart=/opt/cooperandhunter-tr/src/deploy/deploy.sh --if-changed
+Nice=10
+TimeoutStartSec=30min

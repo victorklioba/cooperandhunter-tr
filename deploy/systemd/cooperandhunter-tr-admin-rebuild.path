@@ -1,0 +1,11 @@
+[Unit]
+Description=Cooper&Hunter Ternopil: зібрати сайт одразу після збереження в адмінці
+
+[Path]
+# Адмінка (сервіс cooperandhunter-admin львівського сайту на цьому ж VPS) створює цей файл після коміту
+# в GitHub. Сервіс прибирає файл на старті; якщо під час збірки зберегли ще раз, збірка повториться.
+PathExists=/var/lib/cooperandhunter-admin/rebuild/cooperandhunter-tr
+Unit=cooperandhunter-tr-admin-rebuild.service
+
+[Install]
+WantedBy=multi-user.target
