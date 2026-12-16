@@ -156,8 +156,8 @@ else
 fi
 
 step "Збірка після збереження в адмінці"
-# Адмінка працює на львівському сайті (cooperandhunter.lviv.ua/admin/, docs/ADMIN.md) і комітить зміни
-# каталогу і в цей репозиторій; цей юніт збирає Тернопіль одразу, не чекаючи таймера pull (до 10 хв)
+# Адмінка (сервіс cooperandhunter-admin, ставить львівський setup-vps.sh, docs/ADMIN.md) відкривається і тут,
+# на /admin/, і комітить зміни каталогу в обидва репозиторії; цей юніт збирає Тернопіль одразу, не чекаючи таймера pull
 systemctl enable --now cooperandhunter-tr-admin-rebuild.path
 
 if [[ "${ENABLE_UFW:-0}" == 1 ]]; then
