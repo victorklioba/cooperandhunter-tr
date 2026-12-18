@@ -13,6 +13,11 @@ EnvironmentFile=/etc/cooperandhunter-tr-mail.env
 Environment=NODE_ENV=production
 # Ціни зібраного сайту: у листі позначаються ціни, що відрізняються від сайту
 Environment=PRICES_FILE=/var/www/cooperandhunter-tr/current/prices.json
+# Журнал заявок для адмінки (вкладка «Замовлення»): лише на сервері, не в git.
+# Адмінка (користувач cooperandhunter) читає його через групу cooperandhunter-tr, див. setup-vps.sh
+StateDirectory=cooperandhunter-tr-mailer
+StateDirectoryMode=0750
+Environment=ORDERS_FILE=/var/lib/cooperandhunter-tr-mailer/orders.jsonl
 WorkingDirectory=/opt/cooperandhunter-tr/mailer
 ExecStart=/usr/bin/env node /opt/cooperandhunter-tr/mailer/server.mjs
 Restart=always

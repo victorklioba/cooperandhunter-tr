@@ -35,3 +35,6 @@ export const MAIL = ((typeof process !== 'undefined' && process.env.MAIL_ENDPOIN
 // щоб пошуковики не вважали копії дублями (src/pages/articles/[slug].astro).
 /** @type {string} */
 export const ARTICLES_CANONICAL = 'https://cooperandhunter.lviv.ua';
+
+// Який це сайт для акційних банерів (src/data/banners.json, поле sites): 'lviv' або 'ternopil'.
+export const SITE_KEY = 'ternopil';
