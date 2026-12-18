@@ -159,6 +159,14 @@ step "Збірка після збереження в адмінці"
 # Адмінка (сервіс cooperandhunter-admin, ставить львівський setup-vps.sh, docs/ADMIN.md) відкривається і тут,
 # на /admin/, і комітить зміни каталогу в обидва репозиторії; цей юніт збирає Тернопіль одразу, не чекаючи таймера pull
 systemctl enable --now cooperandhunter-tr-admin-rebuild.path
+# Журнал тернопільських заявок (вкладка «Замовлення» в адмінці): адмінка читає його через групу cooperandhunter-tr
+mkdir -p /etc/systemd/system/cooperandhunter-admin.service.d
+cat > /etc/systemd/system/cooperandhunter-admin.service.d/tr-orders.conf <<'UNIT'
+[Service]
+SupplementaryGroups=cooperandhunter-tr
+UNIT
+systemctl daemon-reload
+systemctl try-restart cooperandhunter-admin.service || true
 
 if [[ "${ENABLE_UFW:-0}" == 1 ]]; then
   step "Фаєрвол ufw"
