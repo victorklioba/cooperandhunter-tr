@@ -1,18 +1,17 @@
 # Cooper&Hunter Тернопіль: новий сайт
 
-Новий фронтенд сайту [cooperandhunter.ternopil.ua](https://cooperandhunter.ternopil.ua). Робоча копія львівського сайту [victorklioba/cooperandhunter](https://github.com/victorklioba/cooperandhunter) з контактами Тернополя. Статичний сайт на **Astro + Tailwind CSS**, mobile-first. Публікується на **GitHub Pages** або на **власному VPS** (nginx). Каталог береться зі знімка `src/data/catalog.json` (старий бекенд `api.cooperandhunter.lviv.ua` вимкнено), заявки з форм надсилає листом `mailer/` на VPS.
+Новий фронтенд сайту [cooperandhunter.ternopil.ua](https://cooperandhunter.ternopil.ua). Робоча копія львівського сайту [victorklioba/cooperandhunter](https://github.com/victorklioba/cooperandhunter) з контактами Тернополя. Статичний сайт на **Astro + Tailwind CSS**, mobile-first. Працює на **власному VPS** (nginx), стара копія на GitHub Pages лише переадресовує на домен. Каталог береться зі знімка `src/data/catalog.json` (старий бекенд `api.cooperandhunter.lviv.ua` вимкнено), заявки з форм надсилає листом `mailer/` на VPS.
 
 ## Чим відрізняється від львівського сайту
 
 - Місто, адреса, телефони, графік: `src/data/config.mjs` (`CITY`, `ADDRESS`, `PHONES`, `HOURS`). Звідти їх беруть сторінки, SEO-заголовки, schema.org, FAQ, llms.txt, маніфест і OG-прев'ю.
-- Решта (сервісні телефони, Facebook, Google Analytics): `SITE` у `src/lib/site.ts`. GA вимкнено, поки немає окремого потоку для Тернополя (`gaId`).
-- Замовлення і запити дзвінка надсилає власний `mailer/` (на VPS) або, для копії на GitHub Pages, львівський. У текст повідомлення додається позначка `[Сайт: Тернопіль]` (`FORM_TAG` у `src/scripts/forms.ts`), вона ж потрапляє в тему листа.
+- Google Analytics: `GA_ID` у `src/data/config.mjs` (порожньо, поки немає окремого потоку для Тернополя). Сервісні телефони і Facebook: `SITE` у `src/lib/site.ts`.
+- Замовлення і запити дзвінка надсилає власний `mailer/` на VPS. У текст повідомлення додається позначка `[Сайт: Тернопіль]` (`FORM_TAG` у `src/scripts/forms.ts`), вона ж потрапляє в тему листа.
 - Карта будується за адресою (Google Maps без ключа).
 - VPS: усі імена окремі (`/opt/cooperandhunter-tr`, користувач і таймери `cooperandhunter-tr-*`, `cooperandhunter-tr.conf`), тож сайт можна ставити на той самий сервер, що й львівський. Щоденна збірка-страховка о 05:20 UTC.
 
 - Запуск на VPS: [коротка інструкція](docs/VPS-QUICKSTART.md) і [детальна інструкція](docs/VPS.md)
 - Оновлення сайту на VPS: [docs/VPS.md, розділ 6](docs/VPS.md#6-як-оновити-сайт-на-vps)
-- Публікація на GitHub Pages: розділ [Деплой на GitHub Pages](#деплой-на-github-pages)
 
 ## Що змінилося порівняно зі старим сайтом
 
@@ -77,10 +76,10 @@ src/data/faq.mjs          питання і відповіді (FAQ на гол�
 src/lib/                  SITE-константи (телефони, адреса), робота з каталогом
 src/pages/                сторінки: головна, каталог, товар, монтаж, сервіс, контакти, статті, кошик
 src/scripts/              клієнтський JS: кошик, live-ціни, пошук, форми, меню
-scripts/fetch-catalog.mjs завантаження каталогу зі старого API (вручну: npm run fetch:catalog; API вимкнено)
 scripts/import-heat-pumps.mjs  оновлення теплових насосів: npm run import:heat-pumps
 scripts/postbuild.mjs     redirect-сторінки, robots.txt, manifest, llms.txt
 scripts/og-images.mjs     JPG-прев'ю для соцмереж
+scripts/pages-redirect.mjs сторінка-переадресація для старої копії на GitHub Pages
 public/img, public/docs   фото товарів і PDF-інструкції
 deploy/                   запуск на VPS: setup, збірка, відкат, nginx, systemd
 docs/                     інструкції
@@ -90,24 +89,16 @@ docs/                     інструкції
 
 ```bash
 npm ci
-npm run dev            # локально: http://localhost:4321/cooperandhunter-tr/
+npm run dev            # локально: http://localhost:4321/
 npm run check          # перевірка типів
 npm run build          # збірка у dist/ (каталог зі знімка в репозиторії)
-npm run fetch:catalog  # вручну: знімок зі старого API (зараз вимкнено)
 ```
 
-Для збірки під власний домен: `SITE_URL=https://cooperandhunter.ternopil.ua BASE_PATH=/ npm run build`.
+Збірка за замовчуванням для `https://cooperandhunter.ternopil.ua` з коренем `/` (інше: змінні `SITE_URL` і `BASE_PATH`).
 
-## Деплой на GitHub Pages
+## GitHub Actions і GitHub Pages
 
-`.github/workflows/deploy.yml` збирає і публікує сайт при push у `main` і вручну (Actions → Run workflow).
-
-У налаштуваннях репозиторію: **Settings → Pages → Source: GitHub Actions** (увімкнено). Щоб тимчасово зупинити публікацію, задай у **Settings → Secrets and variables → Actions → Variables** `DEPLOY_PAGES=false`.
-
-Власний домен на Pages:
-
-1. Settings → Pages → Custom domain: `cooperandhunter.ternopil.ua`, DNS: CNAME на `victorklioba.github.io` (або A-записи GitHub Pages).
-2. Settings → Secrets and variables → Actions → Variables: `SITE_URL=https://cooperandhunter.ternopil.ua`, `BASE_PATH=/`.
+`.github/workflows/deploy.yml` на кожен PR і push у `main` перевіряє типи, запускає тести пошти і збирає сайт. Після push у `main` на GitHub Pages (`victorklioba.github.io/cooperandhunter-tr/`) публікується лише сторінка-переадресація на `cooperandhunter.ternopil.ua` зі збереженням шляху, щоб старі посилання працювали, а пошуковики не бачили копії. Вимкнути Pages зовсім: Settings → Pages → Unpublish site або змінна `DEPLOY_PAGES=false`.
 
 ## Деплой на VPS
 

@@ -1,4 +1,4 @@
-import { MAIL, RATE, CITY, SITE_NAME, ADDRESS, PHONES, HOURS } from '../data/config.mjs';
+import { MAIL, RATE, CITY, SITE_NAME, ADDRESS, PHONES, HOURS, GA_ID } from '../data/config.mjs';
 
 const MAP_QUERY = encodeURIComponent(`${CITY.street}, ${CITY.name}`);
 
@@ -26,13 +26,13 @@ export const SITE = {
   globalNews: 'https://cooperandhunter.com/en/news/',
   mail: MAIL,
   rate: RATE,
-  // Google Analytics: окремий потік для Тернополя. Порожньо = аналітика вимкнена.
-  gaId: '',
+  // Google Analytics: GA_ID у src/data/config.mjs
+  gaId: GA_ID,
 };
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** Шлях з урахуванням base (GitHub Pages під /cooperandhunter-tr/). */
+/** Шлях з урахуванням base (BASE_PATH, зазвичай /). */
 export function url(path = '/'): string {
   if (/^(https?:|mailto:|tel:|#)/.test(path)) return path;
   const p = path.startsWith('/') ? path : `/${path}`;
