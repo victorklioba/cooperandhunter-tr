@@ -24,6 +24,7 @@ APP_DIR=/opt/cooperandhunter-tr
 WEB_ROOT=/var/www/cooperandhunter-tr
 ENV_FILE=/etc/cooperandhunter-tr.env
 MAIL_ENV=/etc/cooperandhunter-tr-mail.env
+ADMIN_ENV=/etc/cooperandhunter-admin.env
 NODE_MIN=22.23.4
 
 # Домен проксується через Cloudflare? (відповідь з заголовком server: cloudflare)
@@ -156,8 +157,8 @@ else
 fi
 
 step "Збірка після збереження в адмінці"
-# Адмінка (сервіс cooperandhunter-admin, ставить львівський setup-vps.sh, docs/ADMIN.md) відкривається і тут,
-# на /admin/, і комітить зміни каталогу в обидва репозиторії; цей юніт збирає Тернопіль одразу, не чекаючи таймера pull
+# Адмінка одна, на cooperandhunter.lviv.ua/admin/ (сервіс cooperandhunter-admin, ставить львівський setup-vps.sh,
+# docs/ADMIN.md). Вона комітить зміни каталогу в обидва репозиторії; цей юніт збирає Тернопіль одразу, не чекаючи таймера pull
 systemctl enable --now cooperandhunter-tr-admin-rebuild.path
 # Журнал тернопільських заявок (вкладка «Замовлення» в адмінці): адмінка читає його через групу cooperandhunter-tr
 mkdir -p /etc/systemd/system/cooperandhunter-admin.service.d
@@ -165,6 +166,10 @@ cat > /etc/systemd/system/cooperandhunter-admin.service.d/tr-orders.conf <<'UNIT
 [Service]
 SupplementaryGroups=cooperandhunter-tr
 UNIT
+# На тернопільському домені адмінки більше немає: прибираємо його з дозволених адрес
+if [[ -f "$ADMIN_ENV" ]]; then
+  sed -i -E '/^ORIGIN=.*cooperandhunter\.lviv\.ua/ s#,[[:space:]]*https://cooperandhunter\.ternopil\.ua/?##; /^ORIGIN=.*cooperandhunter\.lviv\.ua/ s#=https://cooperandhunter\.ternopil\.ua/?,[[:space:]]*#=#' "$ADMIN_ENV"
+fi
 systemctl daemon-reload
 systemctl try-restart cooperandhunter-admin.service || true
 
